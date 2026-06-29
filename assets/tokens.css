@@ -472,6 +472,17 @@ svg { display: block; }
 .kv .k { font-size:14.5px; color:var(--text-2); font-weight:600; flex:1 1 auto; min-width:0; }
 .kv .v { font-size:15px; font-weight:600; flex:0 0 auto; white-space:nowrap; }
 
+/* scalable child selector — horizontal scroll, scales to ANY number of kids (names never truncate) */
+.kidscroll { display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  padding:2px 24px; margin:0 -24px; }
+.kidscroll::-webkit-scrollbar { display:none; }
+.kidtab { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px 0 7px; border-radius:var(--r-pill);
+  flex:0 0 auto; white-space:nowrap; background:var(--surface); border:1px solid var(--line);
+  color:var(--text-2); font-weight:700; font-size:14px; }
+.kidtab .avatar { width:30px; height:30px; font-size:12px; border-radius:9px; }
+.kidtab.active { background:var(--surface-3); color:var(--text); border-color:var(--teal); }
+.mode-parent .kidtab { box-shadow:var(--shadow-sm); }
+
 /* ============================================================================ REAL GAME ASSETS (fox mascot · level badges · coin) */
 .mascot  { display:block; object-fit:contain; }
 .lvlbadge { display:block; object-fit:contain; filter: drop-shadow(0 3px 10px rgba(0,0,0,.45)); }

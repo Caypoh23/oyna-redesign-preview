@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>OYNA · Родительское приложение</title>
-<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<link rel="stylesheet" href="assets/tokens.css?v=4" />
 <style>
   .page-head { text-align:center; padding:52px 0 6px; }
   .page-head .mark { font-family:var(--font-display); color:#07A88E; letter-spacing:.18em; font-weight:600; font-size:13px; text-transform:uppercase; }
@@ -551,9 +551,13 @@
         </div>
 
         <div class="screen-body">
-          <div class="segmented">
-            <button class="active">Алишер</button>
-            <button>Малика</button>
+          <!-- scalable: horizontal-scroll kid chips — works for 2 or 12 kids, names never truncate -->
+          <div class="kidscroll">
+            <button class="kidtab active"><div class="avatar">А</div>Алишер</button>
+            <button class="kidtab"><div class="avatar">М</div>Малика</button>
+            <button class="kidtab"><div class="avatar">Т</div>Тимур</button>
+            <button class="kidtab"><div class="avatar">Д</div>Диёра</button>
+            <button class="kidtab"><div class="avatar">С</div>Самир</button>
           </div>
 
           <div class="section-h"><h3>Задания<span>· 4</span></h3></div>
@@ -597,7 +601,12 @@
 
         <div class="screen-body" style="filter:brightness(.97);">
           <div class="topbar" style="padding-left:0;padding-right:0;"><div class="title">Задания</div></div>
-          <div class="segmented"><button class="active">Алишер</button><button>Малика</button></div>
+          <div class="kidscroll">
+            <button class="kidtab active"><div class="avatar">А</div>Алишер</button>
+            <button class="kidtab"><div class="avatar">М</div>Малика</button>
+            <button class="kidtab"><div class="avatar">Т</div>Тимур</button>
+            <button class="kidtab"><div class="avatar">Д</div>Диёра</button>
+          </div>
           <div class="section-h"><h3>Задания<span>· 4</span></h3></div>
           <div class="list"><div class="tman"><div class="grow"><div class="t">Убрать комнату</div><div class="s">Дом · ежедневно</div></div><div class="toggle on"><i></i></div></div></div>
         </div>
