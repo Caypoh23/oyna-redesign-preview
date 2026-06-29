@@ -1,0 +1,496 @@
+/* ============================================================================
+   OYNA · Redesign 2026 — Design Tokens & Component Kit
+   MINIMAL · PREMIUM · Cleo / Cash App coded.
+   Near-black, near-monochrome + one teal accent. Big type. Lots of air.
+   No emoji chrome. No bubbly fonts. Flat with soft depth.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', sans-serif;
+  --font-num: 'Space Grotesk', 'Manrope', sans-serif;
+
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s7: 28px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+
+  --r-xs: 10px; --r-sm: 14px; --r-md: 18px; --r-lg: 22px;
+  --r-xl: 28px; --r-2xl: 34px; --r-pill: 999px;
+
+  --phone-w: 390px;
+  --phone-h: 844px;
+}
+
+/* ---------- CHILD mode — minimal dark, premium-teen --------------------------- */
+.mode-child {
+  --bg:        #08090C;
+  --bg-grad-1: #0C0E13;
+  --bg-grad-2: #070809;
+  --surface:   #101218;
+  --surface-2: #15181F;
+  --surface-3: #1D2129;
+  --line:        rgba(255,255,255,0.06);
+  --line-strong: rgba(255,255,255,0.11);
+
+  --teal:      #1FE3C2;
+  --teal-deep: #12C2A6;
+  --teal-soft: rgba(31,227,194,0.10);
+  --gold:      #FFCB5C;   /* coin token ONLY */
+  --gold-soft: rgba(255,203,92,0.12);
+  --ai:        #B49BFF;   /* Jarvis only */
+
+  --text:   #FAFBFC;
+  --text-2: rgba(250,251,252,0.54);
+  --text-3: rgba(250,251,252,0.36);
+
+  --success: #36D880;
+  --danger:  #FF5C5C;
+  --info:    #5AA9FF;
+
+  --shadow-sm: 0 2px 12px rgba(0,0,0,.4);
+  --shadow-md: 0 16px 40px rgba(0,0,0,.5);
+  --glow-teal: 0 6px 24px rgba(31,227,194,.18);
+
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+/* ---------- PARENT mode — minimal light, bank-calm ---------------------------- */
+.mode-parent {
+  /* PARENT — dark, serious, premium banking (calm, NO game chrome) */
+  --bg:        #0B0D11;
+  --bg-grad-1: #0E1116;
+  --bg-grad-2: #090A0E;
+  --surface:   #14171D;
+  --surface-2: #1A1E25;
+  --surface-3: #232830;
+  --line:        rgba(255,255,255,0.07);
+  --line-strong: rgba(255,255,255,0.12);
+
+  --teal:      #1FD9BE;   /* bright accent for dark parent theme (AA on dark) */
+  --teal-deep: #14B79E;
+  --teal-soft: rgba(31,217,190,0.12);
+  --gold:      #F2C25C;
+  --gold-soft: rgba(242,194,92,0.13);
+  --ai:        #B49BFF;
+
+  --text:   #F3F5F8;
+  --text-2: rgba(243,245,248,0.56);
+  --text-3: rgba(243,245,248,0.33);
+
+  --success: #36D880;
+  --danger:  #FF6B6B;
+  --info:    #5AA9FF;
+
+  --shadow-sm: 0 2px 12px rgba(0,0,0,.4);
+  --shadow-md: 0 16px 40px rgba(0,0,0,.5);
+  --glow-teal: 0 6px 24px rgba(31,217,190,.16);
+
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+/* ============================================================================ BASE */
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; font-family: var(--font-ui); background: #050608; color: #E8ECF2; }
+h1,h2,h3,h4,p { margin: 0; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.display { font-family: var(--font-display); letter-spacing: -0.02em; }
+svg { display: block; }
+.ico { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.9; fill: none;
+  stroke-linecap: round; stroke-linejoin: round; }
+.ico-sm { width: 18px; height: 18px; }
+
+/* ============================================================================ PHONE */
+.phone {
+  position: relative; width: var(--phone-w); height: var(--phone-h);
+  border-radius: 56px; background: #000; padding: 5px;
+  box-shadow: 0 0 0 2px #181A1F, 0 50px 90px rgba(0,0,0,.6); flex: 0 0 auto;
+}
+.phone-screen {
+  position: relative; width: 100%; height: 100%; border-radius: 51px; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, var(--bg-grad-1), var(--bg-grad-2));
+}
+/* child = immersive, COLORFUL game depth (multi-color ambient auras); parent stays flat-serious */
+.mode-child .phone-screen {
+  background:
+    radial-gradient(110% 48% at 50% -6%, rgba(31,227,194,.16), transparent 56%),
+    radial-gradient(70% 40% at 88% 3%, rgba(167,139,255,.16), transparent 60%),
+    radial-gradient(70% 40% at 8% 14%, rgba(77,168,255,.11), transparent 62%),
+    radial-gradient(80% 35% at 60% 104%, rgba(255,122,107,.07), transparent 60%),
+    linear-gradient(180deg, var(--bg-grad-1), var(--bg-grad-2));
+}
+.phone-screen::before {
+  content: ''; position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 33px; border-radius: 999px; background: #000; z-index: 50;
+}
+.statusbar {
+  position: relative; z-index: 40; height: 54px; padding: 18px 32px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 14px; font-weight: 700; color: var(--text); flex: 0 0 auto;
+}
+.statusbar .sb-icons { display: flex; gap: 7px; align-items: center; }
+.home-indicator {
+  position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%);
+  width: 136px; height: 5px; border-radius: 999px; background: var(--text); opacity: .22; z-index: 60;
+}
+.screen-body { flex: 1 1 auto; overflow-y: auto; padding: 6px 24px 130px; scrollbar-width: none; }
+.screen-body::-webkit-scrollbar { display: none; }
+.screen-body.flush { padding-left: 0; padding-right: 0; }
+
+/* ============================================================================ TOP BAR */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 24px 18px; flex: 0 0 auto;
+}
+.wordmark { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+.wordmark b { color: var(--teal); }
+.topbar .title { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.iconbtn {
+  width: 42px; height: 42px; border-radius: var(--r-pill); display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+}
+.mode-parent .iconbtn { box-shadow: var(--shadow-sm); }
+.backbtn { width: 42px; height: 42px; border-radius: var(--r-pill); display: grid; place-items: center;
+  background: var(--surface-2); color: var(--text); }
+
+/* ============================================================================ BUTTONS */
+.btn {
+  height: 56px; border-radius: var(--r-md); width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 16px; font-weight: 700; letter-spacing: -.01em; padding: 0 22px;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.btn:active { transform: scale(.975); }
+.btn-primary { background: var(--teal); color: #04201C; }
+.mode-parent .btn-primary { color: #04201C; }
+.btn-white { background: var(--text); color: var(--bg); }
+.btn-ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line-strong); }
+.btn-soft  { background: var(--surface-2); color: var(--text); }
+.btn-danger { background: transparent; color: var(--danger); border: 1.5px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+.btn-sm { height: 46px; font-size: 14.5px; border-radius: var(--r-sm); padding: 0 18px; }
+.btn-lg { height: 60px; font-size: 17px; }
+.btn-row { display: flex; gap: 12px; }
+.btn-row > .btn { width: auto; flex: 1; }
+
+/* ============================================================================ SURFACES */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 22px; }
+.mode-parent .card { box-shadow: var(--shadow-sm); border-color: var(--line); }
+.card-2 { background: var(--surface-2); }
+.card-pad-sm { padding: 16px; }
+.card-flat { background: transparent; border: 1px solid var(--line); }
+
+.hr { height: 1px; background: var(--line); border: 0; margin: 22px 0; }
+
+/* hairline rows (the minimal list primitive) */
+.list { display: flex; flex-direction: column; }
+.li { display: flex; align-items: center; gap: 14px; padding: 18px 0; }
+.li + .li { border-top: 1px solid var(--line); }
+.li .grow { flex: 1 1 auto; min-width: 0; }
+.li .ttl { font-weight: 600; font-size: 15.5px; letter-spacing: -.01em; }
+.li .sub { font-size: 13px; color: var(--text-2); margin-top: 3px; }
+.li .amt { font-family: var(--font-num); font-weight: 600; font-size: 15px; }
+.amt-pos { color: var(--teal); } .amt-neg { color: var(--text); }
+.mono-circle { width: 42px; height: 42px; border-radius: 50%; flex:0 0 auto; display:grid; place-items:center;
+  background: var(--surface-2); color: var(--text-2); }
+
+/* ============================================================================ PILLS / CHIPS */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px;
+  border-radius: var(--r-pill); font-size: 12.5px; font-weight: 700; background: var(--surface-2); color: var(--text-2); }
+.pill-teal { background: var(--teal-soft); color: var(--teal); }
+.pill-gold { background: var(--gold-soft); color: var(--gold); }
+.mode-parent .pill-gold { color: var(--gold); }
+.pill-success { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
+.pill-danger  { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.pill-ai { background: color-mix(in srgb, var(--ai) 15%, transparent); color: var(--ai); }
+.coin { display:inline-flex; align-items:center; gap:5px; font-family:var(--font-num); font-weight:600; color: var(--gold); }
+.coin .o { width:7px; height:7px; border-radius:50%; background: var(--gold); }
+
+.chip { display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 18px;
+  border-radius: var(--r-pill); font-size:14px; font-weight:600; background: var(--surface);
+  border:1px solid var(--line); color: var(--text-2); }
+.mode-parent .chip { box-shadow: var(--shadow-sm); }
+.chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* segmented */
+.segmented { display:flex; gap:4px; padding:4px; background: var(--surface-2); border-radius: var(--r-md); }
+.segmented button { flex:1; height:40px; border-radius: var(--r-sm); font-size:14px; font-weight:700; color: var(--text-2); }
+.segmented button.active { background: var(--surface); color: var(--text); }
+.mode-child .segmented button.active { background: var(--surface-3); }
+.mode-parent .segmented button.active { box-shadow: var(--shadow-sm); }
+
+/* ============================================================================ TAB BAR (minimal, flat) */
+.tabbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 86px; z-index: 45;
+  display: flex; align-items: flex-start; justify-content: space-around; padding: 14px 18px 0;
+  background: linear-gradient(180deg, transparent, var(--bg-grad-2) 38%);
+}
+.tab { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px;
+  color: var(--text-3); font-size:10.5px; font-weight:700; letter-spacing:.01em; }
+.tab .ico { width: 23px; height: 23px; }
+.tab.active { color: var(--text); }
+.mode-child .tab.active { color: var(--teal); }
+.mode-parent .tab.active { color: var(--teal); }
+
+/* ============================================================================ PROGRESS */
+.bar { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.bar > i { display:block; height:100%; border-radius:999px; background: var(--teal); }
+.bar.gold > i { background: var(--gold); }
+.bar.tall { height: 10px; }
+
+/* ============================================================================ AVATAR (mono, premium — no emoji) */
+.avatar { width: 44px; height: 44px; border-radius: 14px; flex:0 0 auto; display:grid; place-items:center;
+  font-family: var(--font-display); font-weight:600; font-size:17px; color: var(--text);
+  background: var(--surface-2); border:1px solid var(--line-strong); }
+.avatar.round { border-radius: 50%; }
+.avatar.lg { width: 64px; height: 64px; font-size: 24px; border-radius: 20px; }
+.avatar.sm { width: 36px; height: 36px; font-size: 14px; border-radius: 11px; }
+.avatar.teal { background: var(--teal-soft); color: var(--teal); border-color: transparent; }
+.avatar.gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+.avatar.violet { background: color-mix(in srgb,var(--ai) 16%, transparent); color: var(--ai); border-color: transparent; }
+
+/* ============================================================================ MONEY */
+.balance-block { padding: 8px 0 4px; }
+.balance-block .label { font-size:12.5px; font-weight:700; color: var(--text-2);
+  letter-spacing:.08em; text-transform: uppercase; }
+.balance-block .amount { font-family: var(--font-display); font-weight:600; letter-spacing:-.03em;
+  font-size: 58px; line-height: 1.02; margin-top: 8px; }
+.balance-block .amount small { font-size:24px; font-weight:500; color: var(--text-2); letter-spacing:0; }
+.balance-block .delta { margin-top: 10px; font-size:14px; color: var(--text-2); font-weight:600; }
+.balance-block .delta b { color: var(--success); }
+
+.bankcard {
+  position: relative; aspect-ratio: 1.585; width: 100%; border-radius: var(--r-lg); padding: 22px;
+  overflow: hidden; display:flex; flex-direction:column; justify-content:space-between;
+  background: linear-gradient(150deg, #15181F 0%, #0E1014 100%);
+  border: 1px solid var(--line-strong); color: var(--text);
+}
+.bankcard.teal { background: linear-gradient(150deg, #15463F, #0C2A28); border-color: transparent; }
+.bankcard.ink  { background: linear-gradient(150deg, #20242C, #0C0D11); }
+.bankcard .brand { font-family: var(--font-display); font-weight:700; font-size:16px; }
+.bankcard .brand b { color: var(--teal); }
+.bankcard .pan { font-family: var(--font-num); font-size:16px; letter-spacing:.16em; font-weight:500; color: var(--text); }
+.bankcard .holder { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color: var(--text-2); }
+.bankcard .net { width:34px; height:22px; border-radius:5px; background: var(--surface-3); }
+
+/* numeric keypad */
+.keypad { display:grid; grid-template-columns: repeat(3,1fr); gap: 4px; }
+.keypad button { height: 60px; border-radius: var(--r-sm); font-family: var(--font-num);
+  font-size: 26px; font-weight: 500; color: var(--text); }
+.keypad button:active { background: var(--surface-2); }
+
+/* QR */
+.qr { width: 200px; height: 200px; border-radius: var(--r-md); padding: 14px; background: #fff; }
+.qr svg { width:100%; height:100%; }
+
+/* ============================================================================ TASK ROW (minimal, NO emoji) */
+.task { display:flex; align-items:center; gap:16px; padding: 18px 0; }
+.task + .task { border-top: 1px solid var(--line); }
+.task .grow { flex:1 1 auto; min-width:0; }
+.task .ttl { font-weight:600; font-size:15.5px; letter-spacing:-.01em; }
+.task .meta { font-size:12.5px; color: var(--text-2); margin-top:3px; }
+.task .reward { font-family: var(--font-num); font-weight:600; font-size:15px; color: var(--gold); white-space:nowrap; }
+.check { width: 26px; height: 26px; border-radius: 50%; flex:0 0 auto;
+  border: 2px solid var(--line-strong); background: transparent; display:grid; place-items:center; color: transparent; }
+.check.done { background: var(--teal); border-color: var(--teal); color:#04201C; }
+.check.pending { border-color: var(--gold); }
+
+/* reward / goal tile */
+.tile { background: var(--surface); border:1px solid var(--line); border-radius: var(--r-md); padding:18px; }
+.mode-parent .tile { box-shadow: var(--shadow-sm); }
+.goalcard { position:relative; border-radius: var(--r-lg); overflow:hidden; padding:20px; color:#fff;
+  min-height: 150px; display:flex; flex-direction:column; justify-content:flex-end;
+  background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.7)); }
+
+/* ============================================================================ SECTIONS / MISC */
+.section-h { display:flex; align-items:center; justify-content:space-between; margin: 26px 0 12px; }
+.section-h h3 { font-size:15px; font-weight:800; letter-spacing:-.01em; }
+.section-h h3 span { color: var(--text-3); font-weight:700; margin-left:6px; }
+.section-h a { font-size:13px; font-weight:700; color: var(--text-2); text-decoration:none; }
+.muted { color: var(--text-2); } .muted-3 { color: var(--text-3); }
+.center { text-align:center; } .right { text-align:right; }
+.stack > * + * { margin-top: 14px; } .stack-sm > * + * { margin-top: 10px; }
+.row-between { display:flex; align-items:center; justify-content:space-between; }
+.flex { display:flex; align-items:center; } .gap8{gap:8px} .gap12{gap:12px}
+.spacer { flex:1 1 auto; }
+
+.empty { text-align:center; padding: 48px 20px; color: var(--text-2); }
+.empty h4 { font-size:16px; font-weight:800; color: var(--text); margin-top:12px; }
+.empty p { font-size:14px; margin-top:6px; }
+
+/* assistant nudge (Cleo-style one-liner) */
+.nudge { display:flex; align-items:center; gap:12px; padding:14px 16px; border-radius: var(--r-md);
+  background: var(--surface); border:1px solid var(--line); }
+.mode-parent .nudge { box-shadow: var(--shadow-sm); }
+.nudge .dot { width:30px; height:30px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+  background: color-mix(in srgb, var(--ai) 18%, transparent); color: var(--ai); font-size:14px; }
+.nudge p { font-size:13.5px; color: var(--text); line-height:1.4; }
+.nudge p b { color: var(--ai); }
+
+.toast { position:absolute; left:18px; right:18px; bottom:110px; z-index:48; background: var(--text); color: var(--bg);
+  border-radius: var(--r-md); padding:15px 16px; font-weight:700; font-size:14px; box-shadow: var(--shadow-md);
+  display:flex; align-items:center; gap:10px; }
+
+/* sheet (bottom modal) */
+.sheet { position:absolute; left:0; right:0; bottom:0; z-index:55; background: var(--bg-grad-1);
+  border-top-left-radius: var(--r-2xl); border-top-right-radius: var(--r-2xl); padding: 12px 24px 30px;
+  border-top:1px solid var(--line-strong); box-shadow: 0 -20px 50px rgba(0,0,0,.5); }
+.sheet .grab { width:38px; height:5px; border-radius:999px; background: var(--line-strong); margin: 4px auto 18px; }
+.scrim { position:absolute; inset:0; background: rgba(0,0,0,.5); z-index:54; }
+
+/* ============================================================================ PLAYFUL (child game-feel — concentrated in hero + reward moments, NEVER scattered as chrome) */
+/* one hero card with life, used on child home */
+.kidhero { position:relative; border-radius: var(--r-xl); padding: 22px; overflow:hidden;
+  background: linear-gradient(150deg, #123A36 0%, #0C1A1C 72%); border:1px solid var(--line-strong); }
+.kidhero::after { content:''; position:absolute; right:-44px; top:-44px; width:168px; height:168px; border-radius:50%;
+  background: radial-gradient(circle, rgba(31,227,194,.22), transparent 70%); pointer-events:none; }
+.kidhero > * { position:relative; z-index:1; }
+
+/* level ring — the game stat, premium not childish */
+.lvlring { position:relative; width:58px; height:58px; flex:0 0 auto; display:grid; place-items:center; }
+.lvlring svg { position:absolute; inset:0; transform: rotate(-90deg); width:58px; height:58px; }
+.lvlring .ring-bg { fill:none; stroke: var(--surface-3); stroke-width:4.5; }
+.lvlring .ring-fg { fill:none; stroke: var(--teal); stroke-width:4.5; stroke-linecap:round; }
+.lvlring .lv { font-family:var(--font-display); font-weight:600; font-size:21px; letter-spacing:-.02em; line-height:1; }
+.lvlring.lg { width:120px; height:120px; }
+.lvlring.lg svg { width:120px; height:120px; }
+.lvlring.lg .ring-bg, .lvlring.lg .ring-fg { stroke-width:7; }
+.lvlring.lg .lv { font-size:48px; }
+
+/* character avatar — playful slot, geometric not emoji */
+.character { width:60px; height:60px; border-radius:20px; flex:0 0 auto; display:grid; place-items:center;
+  font-family:var(--font-display); font-weight:600; font-size:25px; color:#04201C;
+  background: linear-gradient(150deg, var(--teal), var(--teal-deep)); }
+.character.lg { width:104px; height:104px; border-radius:32px; font-size:44px; }
+.character.gold { background: linear-gradient(150deg, var(--gold), #E0A33C); color:#3A2A00; }
+
+/* reward / level-up moment — concentrated celebration */
+.burst { position:relative; width:116px; height:116px; border-radius:50%; display:grid; place-items:center; margin:0 auto;
+  background: var(--teal); color:#04201C; box-shadow: 0 0 0 10px color-mix(in srgb, var(--teal) 14%, transparent),
+  0 0 0 22px color-mix(in srgb, var(--teal) 7%, transparent); }
+.burst.gold { background: var(--gold); color:#3A2A00;
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold) 16%, transparent), 0 0 0 22px color-mix(in srgb, var(--gold) 8%, transparent); }
+.burst .ico { width:52px; height:52px; stroke-width:2.4; }
+.bigcount { font-family:var(--font-display); font-weight:600; letter-spacing:-.03em; font-size:40px; line-height:1.05; }
+
+/* big role-select / single-decision cards */
+.choice { display:flex; align-items:center; gap:16px; width:100%; text-align:left; padding:22px;
+  border-radius: var(--r-xl); border:1px solid var(--line-strong); background: var(--surface); }
+.choice:active { transform: scale(.985); }
+.choice .ttl { font-size:19px; font-weight:800; letter-spacing:-.02em; }
+.choice .sub { font-size:13.5px; color: var(--text-2); margin-top:4px; line-height:1.4; }
+.choice .go { margin-left:auto; color: var(--text-3); }
+.choice.kid { background: linear-gradient(150deg, #123A36, #0C1A1C); border-color: transparent; }
+
+/* ============================================================================ GAME ENERGY (child only — neon-teal, bold, premium-teen; never cutesy) */
+.playercard { position:relative; border-radius:var(--r-xl); padding:22px; overflow:hidden;
+  background: linear-gradient(155deg,#114039 0%, #0A1417 75%);
+  border:1px solid rgba(31,227,194,.20); box-shadow: 0 0 44px rgba(31,227,194,.12), var(--shadow-md); }
+.playercard::after { content:''; position:absolute; right:-52px; top:-62px; width:196px; height:196px; border-radius:50%;
+  background: radial-gradient(circle, rgba(31,227,194,.28), transparent 70%); pointer-events:none; }
+.playercard > * { position:relative; z-index:1; }
+
+.portrait { position:relative; width:66px; height:66px; flex:0 0 auto; }
+.portrait .av { width:66px; height:66px; border-radius:22px; display:grid; place-items:center;
+  font-family:var(--font-display); font-weight:600; font-size:27px; color:#04201C;
+  background:linear-gradient(150deg,var(--teal),var(--teal-deep)); box-shadow:0 0 20px rgba(31,227,194,.5); }
+.portrait .lvtag { position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+  background:var(--gold); color:#3A2A00; font-family:var(--font-num); font-weight:700; font-size:11px;
+  padding:2px 9px; border-radius:999px; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.45); }
+
+.xpbar { height:10px; border-radius:999px; background:rgba(255,255,255,.09); overflow:hidden; }
+.xpbar > i { display:block; height:100%; border-radius:999px;
+  background:linear-gradient(90deg,var(--teal-deep),var(--teal)); box-shadow:0 0 12px rgba(31,227,194,.65); }
+
+.streakchip { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 13px; border-radius:999px;
+  background:var(--gold-soft); color:var(--gold); font-weight:700; font-size:13px; }
+.xpwin { display:inline-flex; align-items:center; gap:5px; font-family:var(--font-num); font-weight:700; color:var(--teal); font-size:14px; }
+
+.qtag { display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:7px;
+  font-size:11px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; }
+.qtag.easy { background:rgba(54,216,128,.14); color:var(--success); }
+.qtag.mid  { background:var(--teal-soft); color:var(--teal); }
+.qtag.epic { background:var(--gold-soft); color:var(--gold); }
+
+.questcard { background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:18px; }
+.questcard.epic { border-color:rgba(255,203,92,.34); background:linear-gradient(150deg,#1A1710,#0E0F12);
+  box-shadow:0 0 30px rgba(255,203,92,.10); }
+
+/* quest journey / "путь героя" — a game board path */
+.path { position:relative; padding:6px 0; }
+.path::before { content:''; position:absolute; left:23px; top:26px; bottom:26px; width:3px; border-radius:3px;
+  background:linear-gradient(180deg,var(--surface-3),var(--teal)); }
+.lvl { display:flex; align-items:center; gap:16px; padding:11px 0; position:relative; z-index:1; }
+.lvl .pn { width:46px; height:46px; border-radius:15px; flex:0 0 auto; display:grid; place-items:center;
+  font-family:var(--font-display); font-weight:600; font-size:17px; background:var(--surface-2);
+  color:var(--text-3); border:1px solid var(--line-strong); }
+.lvl .pn.done { background:var(--teal); color:#04201C; border-color:var(--teal); }
+.lvl .pn.now { background:#0E2A26; color:var(--teal); border-color:var(--teal); box-shadow:0 0 24px rgba(31,227,194,.5); }
+.lvl .info { flex:1 1 auto; min-width:0; }
+.lvl .info .t { font-weight:700; font-size:15px; letter-spacing:-.01em; }
+.lvl .info .s { font-size:12.5px; color:var(--text-2); margin-top:2px; }
+.lvl .rw { font-size:12.5px; font-weight:700; color:var(--gold); white-space:nowrap; }
+
+/* ============================================================================ CHILD GAME — VIBRANT, COLORFUL, ICON-FORWARD (kids want a GAME, not a bank) */
+/* colored icon tile — each category has its own color + white icon */
+.qtile { width:50px; height:50px; border-radius:16px; flex:0 0 auto; display:grid; place-items:center; }
+.qtile svg { width:26px; height:26px; stroke:#fff; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.qtile.home   { background:linear-gradient(150deg,#5EB4FF,#2D7FE0); box-shadow:0 6px 16px rgba(77,168,255,.32); }
+.qtile.study  { background:linear-gradient(150deg,#B49BFF,#7B5BE0); box-shadow:0 6px 16px rgba(167,139,255,.32); }
+.qtile.sport  { background:linear-gradient(150deg,#FF8E80,#E85844); box-shadow:0 6px 16px rgba(255,122,107,.32); }
+.qtile.health { background:linear-gradient(150deg,#5BE39A,#19B86E); box-shadow:0 6px 16px rgba(54,216,128,.32); }
+.qtile.fun    { background:linear-gradient(150deg,#FFC25E,#F0941A); box-shadow:0 6px 16px rgba(255,178,62,.32); }
+.qtile.sm { width:42px; height:42px; border-radius:13px; }
+.qtile.sm svg { width:22px; height:22px; }
+
+/* colorful game card (quest / reward) — replaces flat hairline rows on child screens */
+.gcard { display:flex; align-items:center; gap:14px; padding:13px 14px; border-radius:18px;
+  background:var(--surface-2); border:1px solid var(--line-strong); }
+.gcard .grow { flex:1 1 auto; min-width:0; }
+.gcard .gttl { font-weight:700; font-size:15.5px; letter-spacing:-.01em; }
+.gcard .gsub { font-size:12.5px; color:var(--text-2); margin-top:4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.gcard + .gcard { margin-top:10px; }
+.gcard.lock { opacity:.5; }
+
+/* vibrant difficulty pill (colorful, glowing for epic) */
+.diff { display:inline-flex; align-items:center; height:21px; padding:0 9px; border-radius:8px;
+  font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:#fff; }
+.diff.easy { background:linear-gradient(135deg,#4FD08A,#19B86E); }
+.diff.mid  { background:linear-gradient(135deg,#5EB4FF,#2D7FE0); }
+.diff.epic { background:linear-gradient(135deg,#FFC25E,#F0941A); box-shadow:0 0 14px rgba(255,178,62,.45); }
+
+/* reward redeem button — colorful */
+.gbuy { height:36px; border-radius:12px; padding:0 16px; font-size:13.5px; font-weight:800; flex:0 0 auto;
+  background:linear-gradient(135deg,var(--teal),var(--teal-deep)); color:#04201C; }
+
+/* label / value row (parent money, limits, child detail) — keeps label & value from colliding */
+.kv { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:15px 0; }
+.kv + .kv { border-top:1px solid var(--line); }
+.kv .k { font-size:14.5px; color:var(--text-2); font-weight:600; flex:1 1 auto; min-width:0; }
+.kv .v { font-size:15px; font-weight:600; flex:0 0 auto; white-space:nowrap; }
+
+/* ============================================================================ REAL GAME ASSETS (fox mascot · level badges · coin) */
+.mascot  { display:block; object-fit:contain; }
+.lvlbadge { display:block; object-fit:contain; filter: drop-shadow(0 3px 10px rgba(0,0,0,.45)); }
+.lvlbadge.lock { filter: grayscale(1) brightness(.65) opacity(.5); }
+.lvlbadge.now  { filter: drop-shadow(0 0 14px rgba(31,227,194,.65)); }
+
+/* premium coin — a real coin, not a flat dot (overrides the .coin .o above) */
+.coin .o { width:13px; height:13px; border-radius:50%;
+  background: radial-gradient(circle at 34% 30%, #FFEFB8, var(--gold) 52%, #C2820C 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -2px 3px rgba(150,95,0,.45); }
+.coinbig { width:34px; height:34px; border-radius:50%; flex:0 0 auto; position:relative;
+  background: radial-gradient(circle at 34% 28%, #FFEFB8, var(--gold) 50%, #C2820C 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 -3px 5px rgba(150,95,0,.45), 0 3px 12px rgba(255,203,92,.3); }
+.coinbig::after { content:''; position:absolute; inset:5px; border-radius:50%; border:1.5px solid rgba(150,95,0,.28); }
+
+/* ============================================================================ GALLERY PAGE */
+.gallery { background:#050608; color:#E8ECF2; min-height:100vh; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.phone-grid { display:flex; flex-wrap:wrap; gap: 64px 48px; justify-content:center; align-items:flex-start; }
+.phone-cell { width: var(--phone-w); }
+.frame-label { text-align:center; margin-top: 20px; font-weight: 700; font-size: 14.5px; color:#C2C9D4; }
+.frame-label small { display:block; color:#646C7B; font-weight:500; margin-top:5px; font-size:12.5px; line-height:1.4; }

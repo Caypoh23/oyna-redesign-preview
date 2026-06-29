@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OYNA · Дизайн-обоснование</title>
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ============================================================ PITCH PAGE (dark gallery, narrative) */
+  .rationale { background:#07090E; color:#E7ECF3; }
+  .rationale .wrap { max-width: 1100px; }
+  ::selection { background:rgba(31,227,194,.26); }
+
+  a { color:inherit; }
+
+  /* section rhythm */
+  section.sec { padding: 72px 0; border-top:1px solid #12161F; }
+  .eyebrow { font-size:12.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#1FE3C2;
+    display:inline-flex; align-items:center; gap:10px; }
+  .eyebrow .no { font-family:var(--font-num); color:#3C4555; font-weight:700; letter-spacing:0; }
+  section.sec h2 { font-family:var(--font-display); font-size:36px; font-weight:600; letter-spacing:-.025em;
+    margin-top:14px; line-height:1.08; max-width:780px; }
+  .lead { color:#929BAB; font-size:16.5px; max-width:760px; margin-top:16px; line-height:1.62; }
+  .lead b { color:#C8D0DC; font-weight:700; }
+  .accent { color:#1FE3C2; } .goldtext { color:#FFCB5C; } .aitext { color:#B49BFF; }
+
+  /* ---- hero ---- */
+  .hero { padding: 104px 0 30px; }
+  .hero .mark { font-family:var(--font-display); font-weight:600; letter-spacing:.2em; font-size:13px;
+    color:#1FE3C2; text-transform:uppercase; }
+  .hero h1 { font-family:var(--font-display); font-size:64px; font-weight:600; letter-spacing:-.035em;
+    line-height:1.02; margin-top:22px; max-width:920px; }
+  .hero h1 .g { background:linear-gradient(110deg,#1FE3C2,#FFCB5C); -webkit-background-clip:text;
+    background-clip:text; color:transparent; }
+  .hero p.sub { max-width:680px; font-size:19px; line-height:1.6; color:#A3ACBC; margin-top:26px; }
+  .hero .chips { display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
+  .mchip { background:#0D111A; border:1px solid #1B2230; border-radius:999px; padding:11px 18px;
+    font-size:13.5px; font-weight:600; color:#BAC3D0; }
+  .mchip b { color:#1FE3C2; font-weight:700; }
+  .hero .jump { display:flex; gap:10px; flex-wrap:wrap; margin-top:40px; }
+  .hero .jump a { text-decoration:none; font-size:13.5px; font-weight:700; padding:11px 18px; border-radius:12px;
+    background:#0D111A; border:1px solid #1B2230; color:#D6DCE5; transition:border-color .15s,color .15s; }
+  .hero .jump a:hover { border-color:#2A3445; color:#fff; }
+  .hero .jump a.p { background:linear-gradient(135deg,#1FE3C2,#12C2A6); color:#04201C; border-color:transparent; }
+
+  /* ---- generic card grid ---- */
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:36px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
+
+  /* before / after */
+  .ba { background:#0D111A; border:1px solid #1A212E; border-radius:20px; padding:24px; }
+  .ba .was { font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#6A7384; }
+  .ba .old { font-size:16.5px; font-weight:700; color:#C0C8D4; margin-top:10px; line-height:1.35; }
+  .ba .arrow { display:flex; align-items:center; gap:8px; margin:18px 0 14px; color:#2A3343; }
+  .ba .arrow .ln { height:1px; flex:1; background:#1B2230; }
+  .ba .arrow .ico { width:18px; height:18px; stroke:#1FE3C2; color:#1FE3C2; }
+  .ba .now-l { font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#1FE3C2; }
+  .ba .new { font-size:16.5px; font-weight:700; color:#F1F4F8; margin-top:10px; line-height:1.35; }
+  .ba .new b { color:#1FE3C2; }
+
+  /* principle grid */
+  .prin { display:grid; grid-template-columns:repeat(2,1fr); gap:0 36px; margin-top:30px; }
+  .prule { display:flex; gap:16px; padding:20px 0; border-top:1px solid #14181F; }
+  .prule .pi { font-family:var(--font-num); font-size:13px; font-weight:700; color:#1FE3C2; width:24px; flex:0 0 auto; padding-top:2px; }
+  .prule .pt { font-size:15.5px; font-weight:800; letter-spacing:-.01em; color:#EEF1F6; }
+  .prule .pd { font-size:13.5px; color:#8B94A4; line-height:1.5; margin-top:6px; }
+
+  .calmgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:30px; }
+  .calm { background:#0D111A; border:1px solid #1A212E; border-radius:16px; padding:18px 20px;
+    display:flex; gap:14px; align-items:flex-start; }
+  .calm .k { font-family:var(--font-num); font-size:18px; font-weight:600; color:#1FE3C2; flex:0 0 auto; line-height:1; padding-top:1px; }
+  .calm .t { font-size:14.5px; font-weight:700; color:#E7ECF3; }
+  .calm .t span { display:block; font-size:13px; font-weight:500; color:#838C9C; margin-top:5px; line-height:1.5; }
+
+  /* ---- two products: phone duo ---- */
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:40px; align-items:start; }
+  .prodcol .ptag { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800;
+    letter-spacing:.1em; text-transform:uppercase; padding:7px 13px; border-radius:999px; }
+  .prodcol.child .ptag { background:rgba(31,227,194,.12); color:#1FE3C2; }
+  .prodcol.parent .ptag { background:rgba(7,168,142,.16); color:#3DD7BD; }
+  .prodcol h3 { font-size:22px; font-weight:800; letter-spacing:-.02em; margin-top:16px; }
+  .prodcol .pdesc { font-size:14.5px; color:#929BAB; line-height:1.6; margin-top:10px; }
+  .prodcol .feats { margin-top:18px; display:flex; flex-direction:column; gap:11px; }
+  .prodcol .feats .f { display:flex; gap:11px; align-items:flex-start; font-size:14px; color:#C3CBD7; line-height:1.45; }
+  .prodcol .feats .f .ico { width:17px; height:17px; stroke:#1FE3C2; color:#1FE3C2; flex:0 0 auto; margin-top:2px; }
+
+  /* mini phone (smaller frame for embedding in narrative) */
+  .mini-phone { width:286px; margin:0 auto 22px; border-radius:42px; background:#000; padding:5px;
+    box-shadow:0 0 0 2px #181A1F, 0 36px 70px rgba(0,0,0,.6); }
+  .mini-screen { position:relative; border-radius:38px; overflow:hidden; height:580px; display:flex; flex-direction:column;
+    background:linear-gradient(180deg,var(--bg-grad-1),var(--bg-grad-2)); }
+  .mini-screen .mtop { padding:18px 20px 6px; display:flex; align-items:center; justify-content:space-between;
+    font-size:13px; font-weight:800; letter-spacing:-.01em; }
+  .mini-screen .mbody { flex:1 1 auto; overflow:hidden; padding:4px 18px 16px; }
+  .mini-tabs { display:flex; justify-content:space-around; padding:12px 12px 16px; border-top:1px solid var(--line);
+    background:linear-gradient(180deg,transparent,var(--bg-grad-2) 40%); }
+  .mini-tabs .mt { display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--text-3);
+    font-size:9.5px; font-weight:700; }
+  .mini-tabs .mt .ico { width:20px; height:20px; }
+  .mini-tabs .mt.on { color:var(--teal); }
+
+  /* ---- IA nav strips ---- */
+  .iastrip { background:#0D111A; border:1px solid #1A212E; border-radius:20px; padding:22px 24px; }
+  .iastrip .hd { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .iastrip .hd .lbl { font-size:13px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  .iastrip.child .hd .lbl { color:#1FE3C2; } .iastrip.parent .hd .lbl { color:#3DD7BD; }
+  .iastrip .hd .mood { font-size:12px; font-weight:600; color:#6A7384; }
+  .navrow { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .navrow .nv { background:#0A0E16; border:1px solid #161D29; border-radius:14px; padding:16px 12px; text-align:center; }
+  .navrow .nv.first { border-color:rgba(31,227,194,.32); background:rgba(31,227,194,.06); }
+  .navrow .nv .ico { width:24px; height:24px; margin:0 auto; stroke:#9AA3B2; color:#9AA3B2; }
+  .navrow .nv.first .ico { stroke:#1FE3C2; color:#1FE3C2; }
+  .navrow .nv .nm { font-size:13px; font-weight:700; margin-top:9px; color:#D6DCE5; }
+  .navrow .nv.first .nm { color:#fff; }
+  .navrow .nv .ds { font-size:11px; color:#727B8B; margin-top:5px; line-height:1.4; }
+
+  /* ---- money lanes ---- */
+  .lanes { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:36px; }
+  .lane { border-radius:22px; padding:26px; position:relative; overflow:hidden; }
+  .lane.real { background:linear-gradient(160deg,#0F3530,#0A1417); border:1px solid rgba(31,227,194,.26); }
+  .lane.game { background:linear-gradient(160deg,#221B0E,#11100C); border:1px solid rgba(255,203,92,.26); }
+  .lane .lh { display:flex; align-items:center; gap:10px; }
+  .lane .lh .dot { width:12px; height:12px; border-radius:50%; }
+  .lane.real .lh .dot { background:#1FE3C2; box-shadow:0 0 14px rgba(31,227,194,.6); }
+  .lane.game .lh .dot { background:#FFCB5C; box-shadow:0 0 14px rgba(255,203,92,.5); }
+  .lane .lh .nm { font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  .lane.real .lh .nm { color:#1FE3C2; } .lane.game .lh .nm { color:#FFCB5C; }
+  .lane h3 { font-size:21px; font-weight:800; letter-spacing:-.02em; margin-top:14px; }
+  .lane .big { font-family:var(--font-display); font-weight:600; letter-spacing:-.03em; margin-top:14px; }
+  .lane.real .big { font-size:40px; color:#fff; } .lane.real .big small { font-size:18px; color:#7E8896; font-weight:500; }
+  .lane.game .big { font-size:34px; color:#FFCB5C; }
+  .lane .lp { font-size:13.5px; color:#9AA3B2; line-height:1.6; margin-top:14px; }
+  .lane .lp b { color:#D6DCE5; }
+  .lane .seal { display:inline-flex; align-items:center; gap:7px; margin-top:16px; font-size:12px; font-weight:700;
+    padding:7px 12px; border-radius:999px; }
+  .lane.real .seal { background:rgba(31,227,194,.1); color:#1FE3C2; }
+  .lane.game .seal { background:rgba(255,203,92,.1); color:#FFCB5C; }
+  .lane .seal .ico { width:14px; height:14px; }
+
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; position:relative; }
+  .loop .step { background:#0D111A; border:1px solid #1A212E; border-radius:18px; padding:22px; }
+  .loop .step .si { font-family:var(--font-display); font-size:13px; font-weight:600; color:#1FE3C2; letter-spacing:.04em; }
+  .loop .step h4 { font-size:17px; font-weight:800; margin-top:10px; }
+  .loop .step p { font-size:13px; color:#8B94A4; line-height:1.55; margin-top:8px; }
+  .loop .step .chip-line { margin-top:14px; }
+  .payday { margin-top:18px; background:linear-gradient(150deg,#0F2A26,#0B1518); border:1px solid rgba(31,227,194,.24);
+    border-radius:20px; padding:24px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .payday .pdl { flex:1; min-width:240px; }
+  .payday .badge { font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#1FE3C2; }
+  .payday h4 { font-size:19px; font-weight:800; margin-top:8px; letter-spacing:-.01em; }
+  .payday p { font-size:13.5px; color:#9AA3B2; line-height:1.55; margin-top:8px; }
+  .payday .pdbtn { background:#1FE3C2; color:#04201C; font-weight:700; font-size:14.5px; padding:14px 20px;
+    border-radius:14px; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+
+  /* ---- competitor table ---- */
+  .tbl-wrap { margin-top:34px; border:1px solid #1A212E; border-radius:20px; overflow:hidden; background:#0D111A; }
+  table.teardown { width:100%; border-collapse:collapse; font-size:14px; }
+  table.teardown th { text-align:left; padding:16px 22px; font-size:11.5px; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; color:#6A7384; background:#0A0E16; border-bottom:1px solid #1A212E; }
+  table.teardown td { padding:18px 22px; vertical-align:top; border-bottom:1px solid #14181F; line-height:1.5; }
+  table.teardown tr:last-child td { border-bottom:0; }
+  table.teardown td.src { font-weight:800; color:#1FE3C2; white-space:nowrap; font-size:13.5px; }
+  table.teardown td.steal { color:#DDE2EA; font-weight:600; }
+  table.teardown td.why { color:#8B94A4; font-size:13px; }
+  table.teardown tr:hover td { background:rgba(255,255,255,.012); }
+
+  /* ---- palette ---- */
+  .palrow { margin-top:30px; }
+  .palrow + .palrow { margin-top:22px; }
+  .palrow .plbl { display:flex; align-items:baseline; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+  .palrow .plbl .nm { font-size:14px; font-weight:800; letter-spacing:.02em; }
+  .palrow .plbl .tag { font-size:12.5px; color:#727B8B; }
+  .palrow.rec .plbl .nm { color:#1FE3C2; }
+  .swrow { display:flex; flex-wrap:wrap; gap:12px; }
+  .sw { width:104px; }
+  .sw .chip { display:block; width:104px; height:70px; border-radius:14px; border:1px solid rgba(255,255,255,.08); }
+  .sw .nm { font-size:12px; font-weight:700; margin-top:9px; color:#C8D0DC; }
+  .sw .hx { font-family:var(--font-num); font-size:11px; color:#5C6678; margin-top:2px; }
+  .palpanel { background:#0D111A; border:1px solid #1A212E; border-radius:20px; padding:24px; }
+  .palpanel.light { background:#F4F6F8; border-color:#E6ECF1; }
+  .palpanel.light .nm { color:#3A4654; } .palpanel.light .hx { color:#8A97A4; }
+  .palpanel.light .sw .chip { border-color:rgba(0,0,0,.08); }
+  .palpanel.light .ph { color:#5B6675; }
+  .ph { font-size:12.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#727B8B; margin-bottom:16px; }
+
+  /* ---- type ---- */
+  .type-spec { margin-top:32px; display:grid; gap:0; border-top:1px solid #14181F; }
+  .type-spec .ln { padding:22px 0; border-bottom:1px solid #14181F; }
+  .type-spec .tag { font-size:12px; color:#6A7384; font-weight:700; letter-spacing:.04em; }
+  .type-spec .demo { margin-top:12px; color:#F1F4F8; }
+
+  .kit { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:34px; }
+  .kit .demo { border-radius:20px; padding:26px; border:1px solid; }
+  .kit .demo .kl { font-size:11.5px; font-weight:800; letter-spacing:.1em; margin-bottom:20px; }
+
+  /* ---- links footer ---- */
+  .links { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:36px; }
+  .lnk { display:flex; align-items:center; gap:14px; background:#0D111A; border:1px solid #1A212E; border-radius:16px;
+    padding:18px 20px; text-decoration:none; transition:border-color .15s; }
+  .lnk:hover { border-color:#2A3445; }
+  .lnk .lm { width:42px; height:42px; border-radius:12px; flex:0 0 auto; display:grid; place-items:center;
+    background:#0A0E16; border:1px solid #1B2230; }
+  .lnk .lm.light { background:#EDF1F4; border-color:#DEE5EB; }
+  .lnk .lm .ico { width:21px; height:21px; stroke:#1FE3C2; color:#1FE3C2; }
+  .lnk .lm.light .ico { stroke:#07A88E; color:#07A88E; }
+  .lnk .grow { flex:1; min-width:0; }
+  .lnk .nm { font-size:15px; font-weight:800; color:#EEF1F6; }
+  .lnk .ds { font-size:12.5px; color:#838C9C; margin-top:3px; }
+  .lnk .go { color:#3C4555; width:20px; height:20px; flex:0 0 auto; }
+
+  .footer { padding:48px 0 80px; border-top:1px solid #12161F; color:#5C6678; font-size:13px; line-height:1.7; }
+  .footer b { color:#9AA3B2; }
+
+  @media (max-width: 920px){
+    .grid2,.grid3,.prin,.calmgrid,.duo,.lanes,.loop,.kit,.links { grid-template-columns:1fr; }
+    .hero h1 { font-size:42px; } section.sec h2 { font-size:28px; }
+    table.teardown { font-size:13px; } table.teardown th, table.teardown td { padding:14px; }
+  }
+</style>
+</head>
+<body class="rationale">
+
+<!-- icon defs — same monochrome stroke family as child.html -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="i-home"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></g>
+  <g id="i-tasks"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 12.4l2.4 2.4 5-5.4"/></g>
+  <g id="i-wallet"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="14.4" r="1.1"/></g>
+  <g id="i-spark"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7z"/></g>
+  <g id="i-users"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0111 0"/><path d="M16 5.2a3 3 0 010 5.6"/><path d="M18 13.4a5.5 5.5 0 013 5.6"/></g>
+  <g id="i-chat"><path d="M4 5h16v11H9l-4 3.5V16H4z"/></g>
+  <g id="i-dots"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></g>
+  <g id="i-arrow"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></g>
+  <g id="i-check"><path d="M5 12l4 4 9-10"/></g>
+  <g id="i-lock"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></g>
+  <g id="i-qr"><path d="M4 8V5a1 1 0 011-1h3"/><path d="M20 8V5a1 1 0 00-1-1h-3"/><path d="M4 16v3a1 1 0 001 1h3"/><path d="M20 16v3a1 1 0 01-1 1h-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></g>
+  <g id="i-flame"><path d="M12 3c1 3 4 4.5 4 8a4 4 0 01-8 0c0-1.4.6-2.4 1.4-3.2C9.7 9.4 11 8 12 3z"/></g>
+  <g id="i-grid"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+</defs></svg>
+
+<div class="wrap">
+
+  <!-- ============================= 1 · HERO ============================= -->
+  <header class="hero">
+    <div class="mark">◆ OYNA · Дизайн-обоснование</div>
+    <h1>Карманные деньги, которые <span class="g">учат</span> — а сверху едет игра.</h1>
+    <p class="sub">OYNA — первый <b style="color:#fff">банк настоящих карманных денег для семьи</b>,
+       который ощущается как премиальный финтех, а не игрушка. Ребёнок зарабатывает реальные
+       деньги, выполняя задания; игровой слой едет сверху и никогда не притворяется деньгами.
+       <b style="color:#fff">Деньги — правда, игра — обёртка.</b></p>
+
+    <div class="chips">
+      <div class="mchip">Модель: <b>квесты + реальный кошелёк</b></div>
+      <div class="mchip">Бет: <b>9-летний и бабушка — один пользователь</b></div>
+      <div class="mchip">Стиль: <b>Cleo / Cash App / Revolut</b></div>
+    </div>
+
+    <div class="jump">
+      <a class="p" href="onboarding.html">Посмотреть экраны →</a>
+      <a href="#products">Два продукта</a>
+      <a href="#money">Денежная модель</a>
+      <a href="#teardown">Разбор конкурентов</a>
+      <a href="#palette">Палитра</a>
+    </div>
+  </header>
+
+  <!-- ============================= 2 · PROBLEM → SOLUTION ============================= -->
+  <section class="sec">
+    <span class="eyebrow"><span class="no">01</span> Проблема старого UI → решение</span>
+    <h2>Что выглядело «детским» — и чем мы это заменили</h2>
+    <p class="lead">Старый интерфейс терял обе аудитории сразу: родителя топил в настройках,
+       ребёнку давал виртуальные коины «в никуда». Три замены ниже — это весь редизайн в трёх движениях.</p>
+
+    <div class="grid3">
+      <div class="ba">
+        <div class="was">Было</div>
+        <div class="old">8 вкладок и жаргон — «points / coins / XP / multiplier / coin-rate»</div>
+        <div class="arrow"><span class="ln"></span><svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><span class="ln"></span></div>
+        <div class="now-l">Стало</div>
+        <div class="new"><b>4 вкладки</b> с каждой стороны, человеческий язык, одно действие на экран</div>
+      </div>
+      <div class="ba">
+        <div class="was">Было</div>
+        <div class="old">Коины в никуда — награды виртуальные, ценности не видно</div>
+        <div class="arrow"><span class="ln"></span><svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><span class="ln"></span></div>
+        <div class="now-l">Стало</div>
+        <div class="new"><b>Реальные деньги</b> — баланс, детская карта, оплата по QR; коины остаются тихой игрой</div>
+      </div>
+      <div class="ba">
+        <div class="was">Было</div>
+        <div class="old">Зоопарк иконок — три полоски и десяток цветных значков на каждом экране</div>
+        <div class="arrow"><span class="ln"></span><svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg><span class="ln"></span></div>
+        <div class="now-l">Стало</div>
+        <div class="new"><b>Один герой-экран</b> — крупная цифра, монохромные иконки, цвет только как смысл</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 3 · TWO PRODUCTS, ONE DNA ============================= -->
+  <section class="sec" id="products">
+    <span class="eyebrow"><span class="no">02</span> Два продукта, одна ДНК</span>
+    <h2>Ребёнок видит игру. Родитель видит банк и помощника.</h2>
+    <p class="lead">Одна дизайн-система, два настроения. Детская сторона —
+       максимально простая, но <b>выглядит как игра</b>: персонаж, квесты, XP, путь уровней,
+       момент-награда. Родительская — <b>обзор прогресса</b> плюс ИИ-чат «Помощник»,
+       который сам показывает успехи, настроение ребёнка и что стоит подтянуть.</p>
+
+    <div class="duo">
+
+      <!-- CHILD column -->
+      <div class="prodcol child">
+        <div class="mini-phone">
+          <div class="mode-child"><div class="mini-screen">
+            <div class="mtop"><span>Алишер</span><span class="streakchip" style="height:24px;font-size:11px;"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><use href="#i-flame"/></svg> 7 дней</span></div>
+            <div class="mbody">
+              <div class="playercard" style="padding:16px;border-radius:20px;">
+                <div class="row-between">
+                  <div class="flex gap8">
+                    <div class="portrait" style="width:46px;height:46px;"><div class="av" style="width:46px;height:46px;border-radius:15px;font-size:19px;">А</div><span class="lvtag" style="font-size:9px;padding:1px 7px;bottom:-6px;">LV 12</span></div>
+                    <div style="padding-top:2px;"><div style="font-weight:800;font-size:14px;">Искатель</div><div style="font-size:11px;color:var(--teal);font-weight:700;margin-top:2px;">320 / 500 XP</div></div>
+                  </div>
+                </div>
+                <div class="xpbar" style="height:8px;margin-top:14px;"><i style="width:64%"></i></div>
+              </div>
+
+              <div class="questcard epic" style="padding:14px;margin-top:14px;border-radius:16px;">
+                <div class="row-between" style="margin-bottom:9px;"><span class="qtag epic">Эпик</span><span class="xpwin" style="font-size:12px;">+200 XP</span></div>
+                <div style="font-weight:800;font-size:15px;">Генеральная уборка</div>
+                <div class="row-between" style="margin-top:12px;">
+                  <span class="coin" style="font-weight:600;font-size:13px;">+100 <span class="o"></span></span>
+                  <span class="btn btn-primary btn-sm" style="width:auto;height:34px;padding:0 16px;font-size:12.5px;">Начать</span>
+                </div>
+              </div>
+
+              <div class="task" style="padding:13px 0;">
+                <div class="grow"><div class="flex gap8" style="margin-bottom:4px;"><span class="qtag easy">Лёгкий</span></div><div class="ttl" style="font-size:14px;">Убрать комнату</div></div>
+                <span class="coin reward" style="font-size:13px;">+50<span class="o"></span></span>
+                <button class="check" style="width:22px;height:22px;"></button>
+              </div>
+            </div>
+            <div class="mini-tabs">
+              <div class="mt on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-home"/></svg>Главная</div>
+              <div class="mt"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg>Задачи</div>
+              <div class="mt"><svg class="ico" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>Кошелёк</div>
+              <div class="mt"><svg class="ico" viewBox="0 0 24 24"><use href="#i-spark"/></svg>Jarvis</div>
+            </div>
+          </div></div>
+        </div>
+
+        <span class="ptag">◆ Ребёнок · тёмная, игровая</span>
+        <h3>Максимально просто — но это игра</h3>
+        <p class="pdesc">Игровое чувство сконцентрировано в персонаже, кольце уровня и
+           моменте-награде. На функциональных строках — тишина.</p>
+        <div class="feats">
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Карта игрока: аватар, уровень, звание, серия дней</div>
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Квесты с тегами Лёгкий / Средний / Эпик</div>
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>XP-полоса и «Путь героя» — карта уровней</div>
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Момент-награда: деньги «прилетают» count-up'ом</div>
+        </div>
+      </div>
+
+      <!-- PARENT column -->
+      <div class="prodcol parent">
+        <div class="mini-phone">
+          <div class="mode-parent"><div class="mini-screen">
+            <div class="mtop"><span style="color:var(--text)">Помощник</span><span class="pill pill-ai" style="height:24px;font-size:11px;"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--ai)"><use href="#i-spark"/></svg> ИИ</span></div>
+            <div class="mbody" style="display:flex;flex-direction:column;">
+              <div class="nudge" style="padding:13px;border-radius:14px;">
+                <span class="dot" style="width:26px;height:26px;"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--ai)"><use href="#i-spark"/></svg></span>
+                <p style="font-size:12.5px;">У <b style="color:var(--text)">Алишера</b> отличная неделя: <b>12 задач</b> и серия 7 дней.</p>
+              </div>
+              <div class="card" style="padding:14px 16px;margin-top:12px;box-shadow:none;">
+                <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);">Успехи за неделю</div>
+                <div class="kv" style="padding:11px 0;"><span class="k" style="font-size:13px;">Выполнено задач</span><span class="v num" style="font-size:14px;">12</span></div>
+                <div class="kv" style="padding:11px 0;"><span class="k" style="font-size:13px;">Накоплено на цель</span><span class="v num" style="color:var(--teal);font-size:14px;">+18 000</span></div>
+                <div class="kv" style="padding:11px 0;"><span class="k" style="font-size:13px;">Настроение</span><span class="v" style="color:var(--success);font-size:13px;">бодрое</span></div>
+              </div>
+              <div class="card" style="padding:13px 16px;margin-top:12px;box-shadow:none;border-color:var(--gold-soft);">
+                <div style="font-size:12.5px;font-weight:700;color:var(--text);line-height:1.45;">Стоит подтянуть: <b style="color:var(--gold)">чтение</b> — 2 из 4 задач пропущены.</div>
+              </div>
+            </div>
+            <div class="mini-tabs">
+              <div class="mt"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg>Дети</div>
+              <div class="mt"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg>Задания</div>
+              <div class="mt on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Помощник</div>
+              <div class="mt"><svg class="ico" viewBox="0 0 24 24"><use href="#i-dots"/></svg>Ещё</div>
+            </div>
+          </div></div>
+        </div>
+
+        <span class="ptag">◆ Родитель · светлая, банк-спокойная</span>
+        <h3>Обзор прогресса + ИИ-«Помощник»</h3>
+        <p class="pdesc">Никакого игрового хрома: крупные табличные числа, воздух, спокойствие.
+           Чат «Помощник» сам приносит выводы — не нужно их искать.</p>
+        <div class="feats">
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Семья читается за 3 секунды: баланс, коины, «на проверке»</div>
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>«Помощник» показывает успехи и настроение ребёнка</div>
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Подсказывает, что стоит подтянуть — без укоров</div>
+          <div class="f"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg>Payday: одна кнопка «Выплатить всё» по очереди задач</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================= 4 · DUAL-AUDIENCE PRINCIPLES ============================= -->
+  <section class="sec">
+    <span class="eyebrow"><span class="no">03</span> Принципы для двух аудиторий</span>
+    <h2>Десять правил, которые работают и для ребёнка, и для бабушки</h2>
+    <p class="lead">Мы относимся к 9-летнему и нетехнологичной бабушке как к <b>одному пользователю</b>:
+       обоим нужно одно очевидное действие на экран, простые слова и реальный баланс как якорь.</p>
+
+    <div class="prin">
+      <div class="prule"><span class="pi">1</span><div><div class="pt">Одно главное действие на экран</div><div class="pd">Ровно одна крупная teal-кнопка; остальное — текст-ссылки. Две равные кнопки — это выбор, которого никто не хочет.</div></div></div>
+      <div class="prule"><span class="pi">2</span><div><div class="pt">Реальные деньги — всегда герой</div><div class="pd">Баланс — самый крупный элемент (58px Space Grotesk). Коины живут в маленьком золотом пилюле «игровые баллы».</div></div></div>
+      <div class="prule"><span class="pi">3</span><div><div class="pt">Две полосы, никогда не смешаны</div><div class="pd">Реальные деньги (teal/нейтраль, сумы) и игровые баллы (gold, «коины») визуально и словами раздельны везде.</div></div></div>
+      <div class="prule"><span class="pi">4</span><div><div class="pt">Иконка + слово, никогда иконка одна</div><div class="pd">У каждой вкладки и статуса есть слово. Картинка помогает ребёнку, слово — бабушке.</div></div></div>
+      <div class="prule"><span class="pi">5</span><div><div class="pt">Узнавание вместо памяти</div><div class="pd">Имя, аватар, баланс, текущая задача и прогресс цели всегда на экране — никогда «в одном тапе».</div></div></div>
+      <div class="prule"><span class="pi">6</span><div><div class="pt">Крупные табличные цифры</div><div class="pd">Все деньги — Space Grotesk, tabular-nums; цифры не «прыгают» при count-up. Пропорциональные — это любительски.</div></div></div>
+      <div class="prule"><span class="pi">7</span><div><div class="pt">Простой язык, один термин на понятие</div><div class="pd">«задача», «коины», «баланс», «на проверке» — никогда «escrow», «категории», «KYC». Кнопки — глагол первым.</div></div></div>
+      <div class="prule"><span class="pi">8</span><div><div class="pt">Прощающий по умолчанию</div><div class="pd">Каждое денежное действие — шаг-подтверждение с суммой прописью + отмена. Промах не должен двигать деньги.</div></div></div>
+      <div class="prule"><span class="pi">9</span><div><div class="pt">Крупные цели, тапы, не жесты</div><div class="pd">Кнопки ≥56px, пол ≥48px, ≥8px зазор. Только тапы и полноширинные свайпы — без drag, long-press, pinch.</div></div></div>
+      <div class="prule"><span class="pi">10</span><div><div class="pt">Статус явный — слово + иконка + цвет</div><div class="pd">«На проверке у мамы» с золотым кольцом; «Выплачено» — teal-галочка. Цвет в одиночку пропускают.</div></div></div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:800;margin-top:48px;letter-spacing:-.01em;">Visual Calm — 10 правил против «зоопарка иконок»</h3>
+    <p class="lead" style="margin-top:10px;">Проблема была не в плотности, а в наборе разноцветных несочетаемых значков. Эти правила его убивают.</p>
+    <div class="calmgrid">
+      <div class="calm"><span class="k">1</span><div class="t">Один нейтральный контейнер на строку<span>Тот же серый кружок (или ничего). Никогда — цветные иконки-кружки на каждой строке.</span></div></div>
+      <div class="calm"><span class="k">2</span><div class="t">Цвет = смысл, не декор<span>Teal = действие. Gold = только число коинов. Violet = только Jarvis. Иначе — серый.</span></div></div>
+      <div class="calm"><span class="k">3</span><div class="t">Иконки монохромны, одно семейство<span>Один stroke-вес, без mix filled+stroke, без emoji-как-иконка, без тонированных фонов.</span></div></div>
+      <div class="calm"><span class="k">4</span><div class="t">Бюджет иконок ≤ ~5 на экран<span>4 иконки таб-бара + один контрол сверху. Смысл несёт текст, не символы.</span></div></div>
+      <div class="calm"><span class="k">5</span><div class="t">Одно гигантское число-герой<span>Баланс / коины доминируют (5–10× следующего). Иерархия — размер + воздух.</span></div></div>
+      <div class="calm"><span class="k">6</span><div class="t">Приход/расход = знак суммы и цвет<span>Справа выровнено, а не иконка категории, точка или тег на строке.</span></div></div>
+      <div class="calm"><span class="k">7</span><div class="t">≥85% экрана — нейтраль<span>Почти-чёрный холст + серый текст. Акцент и золото — редкие гости, не обои.</span></div></div>
+      <div class="calm"><span class="k">8</span><div class="t">Никакого гейм-хрома на основных экранах<span>Без карт-узлов, трофеев, флейм-серий. Коины = один тихий золотой счётчик.</span></div></div>
+      <div class="calm"><span class="k">9</span><div class="t">Воздух и ритм разделяют<span>Ослабь интервалы прежде чем тянуться за разделителем или иконкой.</span></div></div>
+      <div class="calm"><span class="k">10</span><div class="t">Игривость живёт в ОДНОМ слоте<span>Аватар, арт карты или один момент-награда — не разбросано по функциональным строкам.</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============================= 5 · INFORMATION ARCHITECTURE ============================= -->
+  <section class="sec">
+    <span class="eyebrow"><span class="no">04</span> Информационная архитектура</span>
+    <h2>Восемь вкладок схлопнулись в четыре — с каждой стороны</h2>
+    <p class="lead">Плоский таб-бар из 4 вкладок с обеих сторон, слово под каждой иконкой,
+       ≤2 уровня до любой задачи. Никаких гамбургеров, вложенных ящиков и swipe-to-reveal.</p>
+
+    <div style="margin-top:36px;display:flex;flex-direction:column;gap:18px;">
+      <div class="iastrip child">
+        <div class="hd"><span class="lbl">◆ Ребёнок · тёмная</span><span class="mood">Главная · Задачи · Кошелёк · Jarvis</span></div>
+        <div class="navrow">
+          <div class="nv first"><svg class="ico" viewBox="0 0 24 24"><use href="#i-home"/></svg><div class="nm">Главная</div><div class="ds">баланс-герой, задачи дня, ближайшая цель</div></div>
+          <div class="nv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><div class="nm">Задачи</div><div class="ds">список: Сегодня / На проверке / Готово</div></div>
+          <div class="nv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-wallet"/></svg><div class="nm">Кошелёк</div><div class="ds">карта, QR, копилка, единая лента</div></div>
+          <div class="nv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-spark"/></svg><div class="nm">Jarvis</div><div class="ds">чат-как-ОС: «смогу купить?», итоги недели</div></div>
+        </div>
+      </div>
+
+      <div class="iastrip parent">
+        <div class="hd"><span class="lbl">◆ Родитель · светлая</span><span class="mood">Дети · Задания · Помощник · Ещё</span></div>
+        <div class="navrow">
+          <div class="nv first"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg><div class="nm">Дети</div><div class="ds">вся семья за 3 сек: баланс, коины, «на проверке»</div></div>
+          <div class="nv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><div class="nm">Задания</div><div class="ds">создать/назначить, Payday-очередь, фото-проверка</div></div>
+          <div class="nv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chat"/></svg><div class="nm">Помощник</div><div class="ds">ИИ-чат: успехи, настроение, что подтянуть</div></div>
+          <div class="nv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-dots"/></svg><div class="nm">Ещё</div><div class="ds">карта on/off, лимиты, цели, со-родитель, настройки</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:24px;font-size:14px;color:#727B8B;">Одна работа на вкладку, деньги — дом, ассистент — отдельное место.
+       Контролы (заморозка/лимиты) достижимы, но вне ежедневного пути.</p>
+  </section>
+
+  <!-- ============================= 6 · MONEY MODEL ============================= -->
+  <section class="sec" id="money">
+    <span class="eyebrow"><span class="no">05</span> Денежная модель</span>
+    <h2>Две полосы, которые касаются только в нужный момент</h2>
+    <p class="lead">Это вся суть доверия: реальные деньги и игровые баллы — отдельные полосы.
+       Если баллы выглядят как деньги, обе аудитории путают тратимое с очками.</p>
+
+    <div class="lanes">
+      <div class="lane real">
+        <div class="lh"><span class="dot"></span><span class="nm">Реальные деньги · правда</span></div>
+        <h3>Баланс</h3>
+        <div class="big num">142 500 <small>сум</small></div>
+        <div class="lp">Родитель пополняет кошелёк → у задачи есть реальная выплата →
+           ребёнок отмечает «готово» → родитель подтверждает → деньги падают на тратимый баланс/карту.
+           Тратится <b>картой и по QR</b>, копится в цели.</div>
+        <span class="seal"><svg class="ico" viewBox="0 0 24 24"><use href="#i-qr"/></svg> Карта + QR — два рельса оплаты</span>
+      </div>
+
+      <div class="lane game">
+        <div class="lh"><span class="dot"></span><span class="nm">Игровые баллы · обёртка</span></div>
+        <h3>Коины</h3>
+        <div class="big num">1 240</div>
+        <div class="lp">Коины / XP / уровни награждают за постоянство, зарабатываются только реальными
+           действиями, тратятся только на статус (звания, косметика) — <b>никогда не конвертируются
+           в деньги, никогда не зарабатываются тратами.</b> Всегда меньше и легче баланса.</div>
+        <span class="seal"><svg class="ico" viewBox="0 0 24 24"><use href="#i-lock"/></svg> Не конвертируются в деньги</span>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:800;margin-top:46px;letter-spacing:-.01em;">Цикл: заработал → накопил → потратил</h3>
+    <div class="loop">
+      <div class="step">
+        <div class="si">01 · Заработал</div>
+        <h4>Задача → «На проверке»</h4>
+        <p>Родитель подтверждает → баланс тикает вверх count-up'ом с лёгким хаптиком.
+           Движение числа <b style="color:#C8D0DC">и есть</b> награда — заменяет всплывающие бейджи.</p>
+        <div class="chip-line"><span class="pill pill-gold">+50 <span class="o" style="background:var(--gold)"></span> коинов</span></div>
+      </div>
+      <div class="step">
+        <div class="si">02 · Накопил</div>
+        <h4>Именованные цели</h4>
+        <p>Своё название + полоса-заполнение: «Наушники · 60 000 / 90 000 · осталось 30 000 ≈ 12 задач».
+           Деньги цели по умолчанию <b style="color:#C8D0DC">не тратимы</b> — вернуть их обратно нужно явно.</p>
+        <div class="chip-line"><div class="bar" style="margin-top:4px;"><i style="width:66%"></i></div></div>
+      </div>
+      <div class="step">
+        <div class="si">03 · Потратил</div>
+        <h4>Карта-герой + QR</h4>
+        <p>Оплата по QR — keypad-first в один тап (Cash App). Карта и QR — два рельса трат
+           для локального рынка. Карта виртуальная сразу, физическая — позже.</p>
+        <div class="chip-line"><span class="pill pill-teal"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--teal)"><use href="#i-qr"/></svg> Оплатить</span></div>
+      </div>
+    </div>
+
+    <div class="payday">
+      <div class="pdl">
+        <div class="badge">Дифференциатор</div>
+        <h4>Payday — массовое подтверждение</h4>
+        <p>Очередь родителя: все задачи на проверке предотмечены → один тап. Фото-проверка inline,
+           «Снять все» для отмены. Плюс «автопополнение» — регулярный перевод по расписанию (любимая фича Revolut).
+           Ни у кого больше этого нет.</p>
+      </div>
+      <span class="pdbtn"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#04201C"><use href="#i-check"/></svg> Выплатить всё · 180 коинов</span>
+    </div>
+  </section>
+
+  <!-- ============================= 7 · COMPETITOR TEARDOWN ============================= -->
+  <section class="sec" id="teardown">
+    <span class="eyebrow"><span class="no">06</span> Разбор конкурентов</span>
+    <h2>Что мы крадём у лучших — и почему именно это</h2>
+    <p class="lead">Синтез 8 досье. Берём проверенное, отбрасываем токсичное (роуст-тон Cleo,
+       один-телефон-на-ребёнка Revolut, виртуальные коины Fortune City).</p>
+
+    <div class="tbl-wrap">
+      <table class="teardown">
+        <thead><tr><th>Источник</th><th>Что крадём</th><th>Почему</th></tr></thead>
+        <tbody>
+          <tr><td class="src">Cleo</td><td class="steal">Чат-как-ОС Jarvis: ответы — карточки в треде, чипы-подсказки, вердикт «смогу купить?», ритуал итогов недели</td><td class="why">Ребёнок не ищет меню; самый ценный момент финграмотности — вердикт одной фразой против реального баланса</td></tr>
+          <tr><td class="src">Cleo</td><td class="steal">Закон копи «ясность важнее личности» + выбираемый тон, потолок мягкий</td><td class="why">Остроумная строка всегда едет поверх непропускаемого числа; никогда не стыдить ребёнка из-за денег</td></tr>
+          <tr><td class="src">Revolut &lt;18</td><td class="steal">Авто-аллованс «payday» + не-тратимые копилки Pockets + ежедневно-тикающий процент</td><td class="why">Любимая фича; трение на «раскопать» копилку учит сдержанности; видимый рост доказывает, что накопленное растёт</td></tr>
+          <tr><td class="src">Revolut &lt;18</td><td class="steal">Переиспользовать премиум-язык взрослого дизайна для детской стороны (крупный баланс, градиент-карта, круг быстрых действий)</td><td class="why">Читается серьёзно и доверительно, не игрушечно — ровно наш бет</td></tr>
+          <tr><td class="src">Greenlight</td><td class="steal">Реальная и игровая экономики строго изолированы; тумблер «всё-или-частично» для выплаты; стопка детских карточек «семья сразу»</td><td class="why">Изоляция — это посылка доверия; режим выплаты — реальный учебный выбор раз; родитель читает семью одним экраном</td></tr>
+          <tr><td class="src">Greenlight</td><td class="steal">Save→Spend как петля «запрос-и-одобрение», вынесенная карточкой одного тапа</td><td class="why">Автономия без снятия ограждения; учит «спроси, прежде чем раскопать копилку»</td></tr>
+          <tr><td class="src">GoHenry / Acorns</td><td class="steal">Петля одобрения дел как спина приложения + виртуальная-карта-сейчас / физическая-позже</td><td class="why">Связь работа→деньги — это продукт; не запирать первое «ага» за 7–9 дней почтовой доставки карты</td></tr>
+          <tr><td class="src">GoHenry / Acorns</td><td class="steal">Именованные цели с фото ребёнка + родительский процент; реальная опция «Подарить»</td><td class="why">Фото делает будущую покупку «своей» (даёт ~3× больше накоплений); дарение — реальное действие</td></tr>
+          <tr><td class="src">Cash App / Step</td><td class="steal">Keypad-first QR-оплата, карта как кастомизируемый герой, поток «Спросить родителя», единая хроно-лента</td><td class="why">Оплата быстра как текст; арт карты — единственное безопасное место «повеселиться»; «Спросить» заменяет выпрашивание</td></tr>
+          <tr><td class="src">Cash App / тин-банки</td><td class="steal">Реал-тайм пуш родителю на каждую трату/доход; приватность по умолчанию</td><td class="why">Живой надзор — главный сигнал доверия родителя; чужие никогда не инициируют платежи к ребёнку</td></tr>
+          <tr><td class="src">Monzo / Mercury / Wise</td><td class="steal">Дисциплина одного акцента, огромный табличный баланс, skeleton-загрузка, Wise-таймлайн для многошаговых событий</td><td class="why">Сдержанность читается как компетентность; спиннеры на деньгах убивают доверие; «где мои деньги» становится спокойной историей статуса</td></tr>
+          <tr><td class="src">Синтез гейм-вкуса</td><td class="steal">Празднование только на вехах (первая трата картой, цель достигнута) + серия с предохранителем + копи без стыда</td><td class="why">Пере-конфетти читается дёшево в финансах; серии должны ощущаться восстановимыми; «ты в 4 000 от наушников», не «ты отстаёшь»</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================= 8 · PALETTE ============================= -->
+  <section class="sec" id="palette">
+    <span class="eyebrow"><span class="no">07</span> Палитра</span>
+    <h2>Тил плюс золото — закреплено; два запасных направления</h2>
+    <p class="lead">Палитра — это просто CSS-токены, фаундер может свапнуть позже. Но рекомендованное
+       направление — «Cleo-minimal»: почти-чёрный + утончённый teal + золото только для коинов.</p>
+
+    <div class="grid2" style="margin-top:30px;">
+      <div class="palpanel">
+        <div class="ph">Рекомендовано · Child · Dark</div>
+        <div class="swrow">
+          <div class="sw"><span class="chip" style="background:#08090C"></span><div class="nm">BG</div><div class="hx">#08090C</div></div>
+          <div class="sw"><span class="chip" style="background:#101218"></span><div class="nm">Surface</div><div class="hx">#101218</div></div>
+          <div class="sw"><span class="chip" style="background:#1FE3C2"></span><div class="nm">Teal</div><div class="hx">#1FE3C2</div></div>
+          <div class="sw"><span class="chip" style="background:#FFCB5C"></span><div class="nm">Gold · коины</div><div class="hx">#FFCB5C</div></div>
+          <div class="sw"><span class="chip" style="background:#B49BFF"></span><div class="nm">AI · Jarvis</div><div class="hx">#B49BFF</div></div>
+          <div class="sw"><span class="chip" style="background:#FAFBFC"></span><div class="nm">Text</div><div class="hx">#FAFBFC</div></div>
+        </div>
+      </div>
+      <div class="palpanel light">
+        <div class="ph">Рекомендовано · Parent · Light</div>
+        <div class="swrow">
+          <div class="sw"><span class="chip" style="background:#FAFBFC"></span><div class="nm">BG</div><div class="hx">#FAFBFC</div></div>
+          <div class="sw"><span class="chip" style="background:#FFFFFF"></span><div class="nm">Surface</div><div class="hx">#FFFFFF</div></div>
+          <div class="sw"><span class="chip" style="background:#07A88E"></span><div class="nm">Teal</div><div class="hx">#07A88E</div></div>
+          <div class="sw"><span class="chip" style="background:#D98C12"></span><div class="nm">Gold · коины</div><div class="hx">#D98C12</div></div>
+          <div class="sw"><span class="chip" style="background:#0B0E14"></span><div class="nm">Ink</div><div class="hx">#0B0E14</div></div>
+          <div class="sw"><span class="chip" style="background:#0FA257"></span><div class="nm">Success</div><div class="hx">#0FA257</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="palrow">
+      <div class="plbl"><span class="nm">Запасной A — «Indigo Step»</span><span class="tag">nightclub-fintech: глубокий индиго + электрический лайм, который пробивается как кэш</span></div>
+      <div class="swrow">
+        <div class="sw"><span class="chip" style="background:#0B0B12"></span><div class="nm">BG</div><div class="hx">#0B0B12</div></div>
+        <div class="sw"><span class="chip" style="background:#16161F"></span><div class="nm">Surface</div><div class="hx">#16161F</div></div>
+        <div class="sw"><span class="chip" style="background:#C8FF4D"></span><div class="nm">Lime · акцент</div><div class="hx">#C8FF4D</div></div>
+        <div class="sw"><span class="chip" style="background:#FFB638"></span><div class="nm">Amber · коины</div><div class="hx">#FFB638</div></div>
+        <div class="sw"><span class="chip" style="background:#F4F4F8"></span><div class="nm">Text</div><div class="hx">#F4F4F8</div></div>
+      </div>
+    </div>
+
+    <div class="palrow">
+      <div class="plbl"><span class="nm">Запасной B — «Monzo Cream»</span><span class="tag">тёплая крем-бумага + чернила + один коралл; спокойный, дружелюбный, взрослый</span></div>
+      <div class="swrow">
+        <div class="sw"><span class="chip" style="background:#15110F"></span><div class="nm">BG · тёплый</div><div class="hx">#15110F</div></div>
+        <div class="sw"><span class="chip" style="background:#221C18"></span><div class="nm">Surface</div><div class="hx">#221C18</div></div>
+        <div class="sw"><span class="chip" style="background:#FF6A4D"></span><div class="nm">Coral · акцент</div><div class="hx">#FF6A4D</div></div>
+        <div class="sw"><span class="chip" style="background:#E0A33C"></span><div class="nm">Brass · коины</div><div class="hx">#E0A33C</div></div>
+        <div class="sw"><span class="chip" style="background:#FBF6EF"></span><div class="nm">Text</div><div class="hx">#FBF6EF</div></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:24px;font-size:14px;color:#727B8B;">Оба запасных держат правила: один насыщенный акцент для CTA/статуса,
+       отдельный тёплый металл строго для коинов, почти-монохром везде.</p>
+  </section>
+
+  <!-- ============================= 9 · TYPE & COMPONENTS ============================= -->
+  <section class="sec">
+    <span class="eyebrow"><span class="no">08</span> Шрифт и компоненты</span>
+    <h2>Manrope для интерфейса, Space Grotesk для чисел</h2>
+    <p class="lead">Manrope (400–800) — чистый и читаемый интерфейс (отлично для немолодых глаз).
+       Space Grotesk — дисплей и каждое число, tabular-nums включён глобально, чтобы баланс не «дрожал».</p>
+
+    <div class="type-spec">
+      <div class="ln"><div class="tag">Space Grotesk 600 · баланс-герой ~58px</div><div class="demo num" style="font-family:var(--font-display);font-weight:600;font-size:56px;letter-spacing:-.03em;">142 500 <span style="font-size:24px;color:#727B8B;font-weight:500;">сум</span></div></div>
+      <div class="ln"><div class="tag">Space Grotesk 600 · дисплей-заголовок</div><div class="demo display" style="font-family:var(--font-display);font-weight:600;font-size:34px;letter-spacing:-.02em;">Путь героя</div></div>
+      <div class="ln"><div class="tag">Manrope 800 · заголовок секции</div><div class="demo" style="font-weight:800;font-size:24px;letter-spacing:-.02em;">Задания на сегодня</div></div>
+      <div class="ln"><div class="tag">Manrope 400 · текст (пол 15–16px, переживает 200% масштаб)</div><div class="demo" style="font-size:16px;color:#A3ACBC;line-height:1.6;font-weight:400;">Понятный текст без жаргона. Короткие фразы, крупные кнопки, одно действие — и готово. Бабушка понимает каждое слово.</div></div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:800;margin-top:48px;letter-spacing:-.01em;">Набор, из которого собран весь продукт</h3>
+    <div class="kit">
+      <div class="demo mode-child" style="background:#0A0D14;border-color:#1A212E;">
+        <div class="kl" style="color:#586379;">◆ Child · Dark · game energy</div>
+        <div class="stack">
+          <button class="btn btn-primary"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg> Я выполнил</button>
+          <div class="questcard epic">
+            <div class="row-between" style="margin-bottom:11px;"><span class="qtag epic">Эпик</span><span class="xpwin">+200 XP</span></div>
+            <div style="font-weight:800;font-size:16px;">Генеральная уборка</div>
+            <div class="row-between" style="margin-top:12px;"><span class="coin" style="font-weight:600;">+100 <span class="o"></span></span><span class="btn btn-primary btn-sm" style="width:auto;height:34px;padding:0 16px;">Начать</span></div>
+          </div>
+          <div class="flex gap8" style="flex-wrap:wrap;">
+            <span class="pill pill-teal"><svg class="ico-sm" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--teal)"><use href="#i-spark"/></svg> XP</span>
+            <span class="pill pill-gold">1 240 <span class="o" style="background:var(--gold)"></span> коинов</span>
+            <span class="streakchip"><svg class="ico-sm" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--gold)"><use href="#i-flame"/></svg> 7 дней</span>
+          </div>
+          <div class="xpbar"><i style="width:64%"></i></div>
+        </div>
+      </div>
+      <div class="demo mode-parent" style="background:#F4F6F8;border-color:#E6ECF1;">
+        <div class="kl" style="color:#90A0AD;">◆ Parent · Light · bank-calm</div>
+        <div class="stack">
+          <button class="btn btn-primary">Выплатить всё · 180 коинов</button>
+          <div class="card card-pad-sm" style="margin:0;">
+            <div class="li" style="padding:6px 0;border:0;">
+              <div class="avatar sm round teal">А</div>
+              <div class="grow"><div class="ttl">Алишер убрал комнату</div><div class="sub">2 минуты назад · фото есть</div></div>
+              <span class="pill pill-success"><svg class="ico-sm" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--success)"><use href="#i-check"/></svg> Принять</span>
+            </div>
+          </div>
+          <div class="nudge">
+            <span class="dot"><svg class="ico-sm" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--ai)"><use href="#i-spark"/></svg></span>
+            <p>У <b style="color:var(--text)">Алишера</b> отличная неделя — 12 задач.</p>
+          </div>
+          <div class="flex gap8"><span class="chip active">Все дети</span><span class="chip">Алишер</span><span class="chip">Малика</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 10 · LINKS FOOTER ============================= -->
+  <section class="sec">
+    <span class="eyebrow"><span class="no">09</span> Кликабельный прототип</span>
+    <h2>Открой любой экран</h2>
+    <p class="lead">HTML-прототип для обсуждения — собран как набор кликабельных экранов в той же дизайн-системе.</p>
+
+    <div class="links">
+      <a class="lnk" href="onboarding.html"><span class="lm"><svg class="ico" viewBox="0 0 24 24"><use href="#i-spark"/></svg></span><div class="grow"><div class="nm">Онбординг</div><div class="ds">выбор роли, вход, код, поля</div></div><svg class="ico go" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="lnk" href="child.html"><span class="lm"><svg class="ico" viewBox="0 0 24 24"><use href="#i-home"/></svg></span><div class="grow"><div class="nm">Ребёнок</div><div class="ds">главная, квесты, путь героя, награды</div></div><svg class="ico go" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="lnk" href="child-money.html"><span class="lm"><svg class="ico" viewBox="0 0 24 24"><use href="#i-wallet"/></svg></span><div class="grow"><div class="nm">Ребёнок · деньги</div><div class="ds">кошелёк, карта, QR, Jarvis-чат</div></div><svg class="ico go" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="lnk" href="parent.html"><span class="lm light"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg></span><div class="grow"><div class="nm">Родитель</div><div class="ds">дети, задания, Payday, Помощник</div></div><svg class="ico go" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="lnk" href="parent-money.html"><span class="lm light"><svg class="ico" viewBox="0 0 24 24"><use href="#i-wallet"/></svg></span><div class="grow"><div class="nm">Родитель · деньги</div><div class="ds">кошелёк, автопополнение, история</div></div><svg class="ico go" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+      <a class="lnk" href="index.html"><span class="lm"><svg class="ico" viewBox="0 0 24 24"><use href="#i-grid"/></svg></span><div class="grow"><div class="nm">Обложка</div><div class="ds">все экраны прототипа</div></div><svg class="ico go" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <div class="footer">
+    <b>OYNA · Redesign 2026</b> — дизайн-обоснование для команды и инвесторов.<br/>
+    Синтез 8 досье конкурентов · закреплённые токены <b>assets/tokens.css</b> · Visual Calm + принципы двух аудиторий.<br/>
+    Деньги — правда. Игра — обёртка. Просто настолько, что разберётся и ребёнок, и бабушка.
+  </div>
+
+</div>
+</body>
+</html>

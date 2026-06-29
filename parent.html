@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OYNA · Родительское приложение</title>
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  .page-head { text-align:center; padding:52px 0 6px; }
+  .page-head .mark { font-family:var(--font-display); color:#07A88E; letter-spacing:.18em; font-weight:600; font-size:13px; text-transform:uppercase; }
+  .page-head h1 { font-family:var(--font-display); font-size:42px; font-weight:600; letter-spacing:-.02em; margin-top:12px; }
+  .page-head p { color:#828A98; margin-top:12px; font-size:15.5px; line-height:1.55; }
+  .page-head a { color:#07A88E; text-decoration:none; font-weight:700; }
+  .phone-grid { padding: 40px 0 90px; }
+
+  /* group label inside a list */
+  .group-h { font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-3); margin:24px 2px 8px; }
+  .group-h:first-child { margin-top:6px; }
+
+  /* parent-balance chip (compact, calm) */
+  .balchip { display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg); padding:16px 18px;
+    box-shadow:var(--shadow-sm); }
+  .balchip .lab { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--text-2); }
+  .balchip .val { font-family:var(--font-num); font-weight:600; font-size:24px; letter-spacing:-.02em; margin-top:3px; }
+  .balchip .val small { font-size:14px; color:var(--text-2); font-weight:500; }
+
+  /* kid overview card */
+  .kid .bal { font-family:var(--font-num); font-weight:600; font-size:22px; letter-spacing:-.02em; }
+  .kid .progline { font-size:13px; color:var(--text-2); margin-top:14px; line-height:1.45; }
+
+  /* purchase-approval card (reachable in-app, not only via push) */
+  .buyreq { display:flex; align-items:center; gap:14px; }
+  .buyreq .grow { flex:1 1 auto; min-width:0; }
+  .buyreq .t { font-weight:700; font-size:14.5px; letter-spacing:-.01em; }
+  .buyreq .s { font-size:12.5px; color:var(--text-2); margin-top:3px; }
+  .buyreq .s .num { color:var(--text); font-weight:600; }
+
+  /* add-child ghost row (in-app onboarding path) */
+  .addrow { display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    height:52px; border-radius:var(--r-md); background:transparent;
+    border:1.5px dashed var(--line-strong); color:var(--teal); font-weight:700; font-size:14.5px; letter-spacing:-.01em; }
+  .addrow .ico { width:19px; height:19px; stroke-width:2.2; }
+
+  /* week-stat cells (calm, tabular) */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; }
+  .stats .cell { background:var(--surface); padding:14px 8px; text-align:center; }
+  .stats .cell .n { font-family:var(--font-num); font-weight:600; font-size:21px; letter-spacing:-.02em; }
+  .stats .cell .l { font-size:11px; color:var(--text-2); font-weight:600; margin-top:4px; }
+  .stats .cell .n.gold { color:var(--gold); }
+  .stats .cell .n.teal { color:var(--teal); }
+
+  /* weekly activity bar chart (CSS bars, neutral + teal) */
+  .chart { display:flex; align-items:flex-end; justify-content:space-between; gap:9px; height:104px; padding:4px 2px 0; }
+  .chart .col { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
+  .chart .col .b { width:100%; max-width:26px; border-radius:7px 7px 4px 4px; background:var(--surface-3); }
+  .chart .col.on .b { background:var(--teal); }
+  .chart .col .d { font-size:11px; font-weight:700; color:var(--text-3); }
+  .chart .col.on .d { color:var(--text-2); }
+
+  /* activity timeline rows (consistent, no colored circles) */
+  .act { display:flex; align-items:center; gap:14px; padding:15px 0; }
+  .act + .act { border-top:1px solid var(--line); }
+  .act .grow { flex:1 1 auto; min-width:0; }
+  .act .t { font-weight:600; font-size:14.5px; letter-spacing:-.01em; }
+  .act .s { font-size:12px; color:var(--text-2); margin-top:3px; }
+  .act .amt { font-family:var(--font-num); font-weight:600; font-size:14.5px; white-space:nowrap; }
+  .act .amt.in { color:var(--teal); } .act .amt.out { color:var(--text-2); }
+  .dotmark { width:34px; height:34px; border-radius:50%; flex:0 0 auto; display:grid; place-items:center;
+    background:var(--surface-2); color:var(--text-2); }
+  .dotmark .ico { width:17px; height:17px; }
+
+  /* "ask assistant" prompt card */
+  .askcard { display:flex; align-items:center; gap:13px; padding:16px; border-radius:var(--r-md);
+    background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+  .askcard .ava { width:38px; height:38px; border-radius:12px; flex:0 0 auto; display:grid; place-items:center;
+    background:color-mix(in srgb,var(--ai) 14%, transparent); color:var(--ai); }
+  .askcard .ava .ico { width:20px; height:20px; fill:currentColor; stroke:none; }
+  .askcard .grow { flex:1 1 auto; min-width:0; }
+  .askcard .t { font-weight:700; font-size:14.5px; letter-spacing:-.01em; }
+  .askcard .s { font-size:12.5px; color:var(--text-2); margin-top:2px; }
+
+  /* CHAT (Помощник) — parent-light; violet = AI identity only */
+  .chat { display:flex; flex-direction:column; gap:13px; }
+  .msg { max-width:84%; padding:13px 15px; border-radius:18px; font-size:14.5px; line-height:1.46; }
+  .msg.bot { align-self:flex-start; background:var(--surface); border:1px solid var(--line);
+    border-bottom-left-radius:6px; box-shadow:var(--shadow-sm); }
+  .msg.me  { align-self:flex-end; background:var(--teal); color:#04201C; border-bottom-right-radius:6px; font-weight:600; }
+  .msg.bot b { color:var(--text); }
+  /* answer card rendered inside the thread */
+  .acard { align-self:flex-start; max-width:90%; background:var(--surface); border:1px solid var(--line);
+    border-radius:18px; border-bottom-left-radius:6px; padding:16px; box-shadow:var(--shadow-sm); }
+  .acard .hd { font-weight:800; font-size:15px; letter-spacing:-.01em; }
+  .acard .metarow { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px; }
+  .acard .wins { list-style:none; padding:0; margin:6px 0 0; }
+  .acard .wins li { display:flex; gap:9px; align-items:flex-start; font-size:13.5px; color:var(--text); padding:5px 0; line-height:1.4; }
+  .acard .wins li .ck { color:var(--teal); flex:0 0 auto; margin-top:1px; }
+  .acard .wins li .ck .ico { width:15px; height:15px; stroke-width:2.4; }
+  .acard .moodline { font-size:13.5px; color:var(--text-2); margin-top:10px; line-height:1.45; }
+  .acard .moodline b { color:var(--text); }
+  .acard .sugg { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+  .acard .sugg .lab { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--text-3); }
+  .acard .sugg .body { font-size:13.5px; color:var(--text); margin-top:6px; line-height:1.45; }
+
+  .quick { display:flex; gap:8px; flex-wrap:wrap; }
+  .quick .chip { height:36px; font-size:13px; }
+  .composer { position:absolute; left:18px; right:18px; bottom:96px; z-index:46; display:flex; gap:10px; align-items:center;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:999px; padding:7px 7px 7px 18px; box-shadow:var(--shadow-md); }
+  .composer .ph { flex:1; color:var(--text-3); font-size:15px; }
+  .composer .send { width:42px; height:42px; border-radius:50%; background:var(--teal); color:#04201C; display:grid; place-items:center; }
+
+  /* child-selector chip at chat top */
+  .kidsel { display:inline-flex; align-items:center; gap:9px; height:42px; padding:0 8px;
+    border-radius:999px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+  .kidsel .avatar { width:30px; height:30px; font-size:13px; border-radius:9px; }
+  .kidsel .nm { font-weight:700; font-size:15px; letter-spacing:-.01em; padding-right:4px; }
+  .kidsel .cv { color:var(--text-3); padding-right:6px; }
+  .kidsel .cv .ico { width:16px; height:16px; }
+
+  /* metric chip (digest) */
+  .mchip { display:inline-flex; flex-direction:column; align-items:flex-start; gap:2px; padding:11px 14px;
+    background:var(--surface-2); border-radius:var(--r-sm); }
+  .mchip .n { font-family:var(--font-num); font-weight:600; font-size:19px; letter-spacing:-.02em; }
+  .mchip .l { font-size:11px; color:var(--text-2); font-weight:600; }
+  .mchip .n.gold { color:var(--gold); }
+
+  /* approval row with photo-proof thumb */
+  .appr { display:flex; align-items:center; gap:14px; padding:14px 0; }
+  .appr + .appr { border-top:1px solid var(--line); }
+  .appr .thumb { width:48px; height:48px; border-radius:12px; flex:0 0 auto; display:grid; place-items:center;
+    background:var(--surface-2); color:var(--text-3); border:1px solid var(--line); }
+  .appr .thumb .ico { width:20px; height:20px; }
+  .appr .grow { flex:1 1 auto; min-width:0; }
+  .appr .t { font-weight:600; font-size:14.5px; letter-spacing:-.01em; }
+  .appr .s { font-size:12px; color:var(--text-2); margin-top:3px; }
+  .appr .rw { font-family:var(--font-num); font-weight:600; font-size:14px; color:var(--gold); white-space:nowrap; }
+  /* checkbox (selected by default) */
+  .cbox { width:24px; height:24px; border-radius:7px; flex:0 0 auto; border:2px solid var(--line-strong);
+    display:grid; place-items:center; color:transparent; background:transparent; }
+  .cbox.on { background:var(--teal); border-color:var(--teal); color:#04201C; }
+  .cbox .ico { width:14px; height:14px; stroke-width:2.6; }
+
+  /* payout summary line under the confirm button (real money primary, coins secondary) */
+  .paynote { font-size:13px; color:var(--text-2); text-align:center; margin-top:10px; line-height:1.45; }
+  .paynote .num { color:var(--text); font-weight:600; }
+
+  /* task-manager row with enable toggle */
+  .tman { display:flex; align-items:center; gap:14px; padding:15px 0; }
+  .tman + .tman { border-top:1px solid var(--line); }
+  .tman .grow { flex:1 1 auto; min-width:0; }
+  .tman .t { font-weight:600; font-size:14.5px; letter-spacing:-.01em; }
+  .tman .s { font-size:12px; color:var(--text-2); margin-top:3px; }
+  .tman.off .t, .tman.off .s { color:var(--text-3); }
+  .toggle { width:46px; height:27px; border-radius:999px; background:var(--surface-3); position:relative; flex:0 0 auto; }
+  .toggle i { position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:.18s; }
+  .toggle.on { background:var(--teal); } .toggle.on i { left:22px; }
+
+  /* FAB */
+  .fab { position:absolute; right:20px; bottom:104px; z-index:46; width:58px; height:58px; border-radius:20px;
+    background:var(--teal); color:#04201C; display:grid; place-items:center; box-shadow:var(--glow-teal), var(--shadow-md); }
+  .fab .ico { width:26px; height:26px; stroke-width:2.2; }
+
+  /* settings field label + input */
+  .fld-l { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--text-3); margin:18px 2px 9px; }
+  .input { height:52px; border-radius:var(--r-sm); background:var(--surface-2); border:1px solid var(--line);
+    display:flex; align-items:center; padding:0 16px; font-size:15px; font-weight:600; color:var(--text); }
+
+  /* kv row */
+  .kv { display:flex; align-items:center; justify-content:space-between; padding:15px 0; }
+  .kv + .kv { border-top:1px solid var(--line); }
+  .kv .k { font-size:14.5px; color:var(--text-2); font-weight:600; }
+  .kv .v { font-size:15px; font-weight:600; }
+
+  /* plain settings nav row — NO leading icon circle (de-zoo): text label + right chevron */
+  .nav { display:flex; align-items:center; gap:14px; padding:17px 0; }
+  .nav + .nav { border-top:1px solid var(--line); }
+  .nav .grow { flex:1 1 auto; min-width:0; }
+  .nav .ttl { font-weight:600; font-size:15.5px; letter-spacing:-.01em; }
+  .nav .sub { font-size:12.5px; color:var(--text-2); margin-top:3px; }
+  .nav .val { font-size:14px; font-weight:600; color:var(--text-2); }
+  .nav .cv { color:var(--text-3); flex:0 0 auto; }
+  .nav .cv .ico { width:18px; height:18px; }
+</style>
+</head>
+<body class="gallery">
+<!-- icon defs — monochrome stroke set. Tab bar = users · tasks · chat · more. -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- tabs / nav -->
+  <g id="i-users"><path d="M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1"/><circle cx="9.5" cy="8" r="3.1"/><path d="M17.5 19v-1a4 4 0 00-3-3.8"/><path d="M15 5.2a3.1 3.1 0 010 5.6"/></g>
+  <g id="i-tasks"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 12.4l2.4 2.4 5-5.4"/></g>
+  <g id="i-chat"><path d="M4 5.5h16a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 01-1.5 1.5H9l-4 3.5V17H4a1.5 1.5 0 01-1.5-1.5V7A1.5 1.5 0 014 5.5z"/></g>
+  <g id="i-more"><circle cx="5" cy="12" r="1.7" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.7" style="fill:currentColor;stroke:none"/><circle cx="19" cy="12" r="1.7" style="fill:currentColor;stroke:none"/></g>
+  <!-- chrome -->
+  <g id="i-gear"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></g>
+  <g id="i-cam"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.1"/><path d="M8.5 7l1.3-2h4.4L15.5 7"/></g>
+  <g id="i-chev"><path d="M9 6l6 6-6 6"/></g>
+  <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+  <g id="i-back"><path d="M15 6l-6 6 6 6"/></g>
+  <g id="i-check"><path d="M5 12l4 4 9-10"/></g>
+  <g id="i-x"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <g id="i-spark"><path d="M12 3.5l1.7 4.6 4.6 1.7-4.6 1.7L12 16.1l-1.7-4.6L5.7 9.8l4.6-1.7z"/></g>
+  <!-- activity glyphs (timeline only) -->
+  <g id="i-gift"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11"/><path d="M12 9S10 5.5 7.8 5.5 5.5 9 12 9zM12 9s2-3.5 4.2-3.5S18.5 9 12 9z"/></g>
+  <g id="i-out"><path d="M14 4H6a2 2 0 00-2 2v12a2 2 0 002 2h8"/><path d="M17 8l4 4-4 4M21 12H9"/></g>
+  <g id="i-send"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></g>
+</defs></svg>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="mark">◆ OYNA · PARENT</div>
+    <h1>Родительское приложение</h1>
+    <p>Тёмная, серьёзная, банковская. Переосмыслено вокруг двух задач: видеть прогресс ребёнка и спрашивать Помощника.<br/>Вкладки: Дети · Задания · Помощник · Ещё (деньги — внутри «Ещё»). · <a href="index.html">← обложка</a> · <a href="parent-money.html">кошелёк →</a></p>
+  </div>
+
+  <div class="phone-grid">
+
+    <!-- ============================= 1 · ДЕТИ (overview) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar"><div class="title">Дети</div>
+          <button class="iconbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
+        </div>
+
+        <div class="screen-body">
+          <div class="balchip">
+            <div><div class="lab">Кошелёк родителя</div><div class="val">1 250 000 <small>сум</small></div></div>
+            <button class="btn btn-primary btn-sm" style="width:auto;padding:0 18px;">Пополнить</button>
+          </div>
+
+          <!-- purchase-approval surfaced in-app (not only via push) -->
+          <div class="card card-pad-sm" style="margin-top:14px;border-color:color-mix(in srgb,var(--teal) 30%,var(--line));">
+            <div class="buyreq">
+              <div class="avatar teal sm">А</div>
+              <div class="grow">
+                <div class="t">Алишер просит разрешить покупку</div>
+                <div class="s"><span class="num">45 000</span> сум · Наушники</div>
+              </div>
+              <button class="btn btn-soft btn-sm" style="width:auto;padding:0 16px;">Посмотреть</button>
+            </div>
+          </div>
+
+          <div class="section-h"><h3>Семья<span>· 2</span></h3></div>
+
+          <div class="stack">
+            <!-- kid 1 -->
+            <div class="card kid">
+              <div class="row-between">
+                <div class="flex gap12"><div class="avatar teal">А</div>
+                  <div><div style="font-weight:700;font-size:16px;">Алишер</div><div class="muted" style="font-size:12.5px;">Уровень 12</div></div></div>
+                <span class="pill pill-teal" style="height:30px;">2 на проверке</span>
+              </div>
+              <div class="row-between" style="margin-top:16px;">
+                <div class="bal">142 500 <span class="muted" style="font-size:13px;font-weight:500;">сум</span></div>
+                <span class="coin" style="font-weight:600;">1 240 <span class="o"></span><span style="color:var(--gold);font-weight:600;margin-left:2px;">коинов</span></span>
+              </div>
+              <div class="progline">Эта неделя: 8 задач · настроение хорошее</div>
+            </div>
+            <!-- kid 2 -->
+            <div class="card kid">
+              <div class="row-between">
+                <div class="flex gap12"><div class="avatar gold">М</div>
+                  <div><div style="font-weight:700;font-size:16px;">Малика</div><div class="muted" style="font-size:12.5px;">Уровень 7</div></div></div>
+                <span class="pill" style="height:30px;">всё проверено</span>
+              </div>
+              <div class="row-between" style="margin-top:16px;">
+                <div class="bal">86 000 <span class="muted" style="font-size:13px;font-weight:500;">сум</span></div>
+                <span class="coin" style="font-weight:600;">640 <span class="o"></span><span style="color:var(--gold);font-weight:600;margin-left:2px;">коинов</span></span>
+              </div>
+              <div class="progline">Эта неделя: 5 задач · настроение хорошее</div>
+            </div>
+
+            <!-- in-app "add child" path promised in onboarding -->
+            <button class="addrow"><svg class="ico" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Добавить ребёнка</button>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <div class="tab active"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Дети</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><span>Задания</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Помощник</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-more"/></svg><span>Ещё</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Дети · обзор<small>вся семья за 3 секунды: баланс в сум, коины (золото), «на проверке». Запрос на покупку и «Добавить ребёнка» — прямо здесь.</small></div>
+    </div>
+
+    <!-- ============================= 2 · CHILD DETAIL (progress hero) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Алишер</div></div>
+        </div>
+
+        <div class="screen-body">
+          <div class="flex gap12" style="padding:4px 2px 6px;">
+            <div class="avatar teal lg">А</div>
+            <div><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;">Алишер</div>
+              <div class="muted" style="font-size:13px;margin-top:4px;">Уровень 12 · серия 7 дней</div></div>
+          </div>
+
+          <div class="stats" style="margin-top:16px;">
+            <div class="cell"><div class="n">8</div><div class="l">задачи</div></div>
+            <div class="cell"><div class="n gold">+480</div><div class="l">коины</div></div>
+            <div class="cell"><div class="n teal">4 800</div><div class="l">сум</div></div>
+            <div class="cell"><div class="n">7</div><div class="l">дней</div></div>
+          </div>
+
+          <div class="section-h"><h3>Эта неделя</h3><span class="muted" style="font-size:12.5px;font-weight:600;">пн–вс</span></div>
+          <div class="card card-pad-sm">
+            <div class="chart">
+              <div class="col on"><div class="b" style="height:46%"></div><div class="d">Пн</div></div>
+              <div class="col on"><div class="b" style="height:70%"></div><div class="d">Вт</div></div>
+              <div class="col on"><div class="b" style="height:34%"></div><div class="d">Ср</div></div>
+              <div class="col on"><div class="b" style="height:88%"></div><div class="d">Чт</div></div>
+              <div class="col on"><div class="b" style="height:58%"></div><div class="d">Пт</div></div>
+              <div class="col on"><div class="b" style="height:100%"></div><div class="d">Сб</div></div>
+              <div class="col"><div class="b" style="height:14%"></div><div class="d">Вс</div></div>
+            </div>
+          </div>
+
+          <div class="askcard" style="margin-top:16px;">
+            <div class="ava"><svg class="ico" viewBox="0 0 24 24"><use href="#i-spark"/></svg></div>
+            <div class="grow"><div class="t">Спросить Помощника об Алишере</div><div class="s">успехи, настроение, что улучшить</div></div>
+            <svg class="ico-sm" viewBox="0 0 24 24" style="color:var(--text-3)"><use href="#i-chev"/></svg>
+          </div>
+
+          <div class="section-h"><h3>Недавнее</h3></div>
+          <div class="group-h">Сегодня</div>
+          <div class="list">
+            <div class="act"><div class="dotmark"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+              <div class="grow"><div class="t">Убрать комнату</div><div class="s">задача принята · 14:32</div></div>
+              <span class="amt in">+500</span></div>
+            <div class="act"><div class="dotmark"><svg class="ico" viewBox="0 0 24 24"><use href="#i-gift"/></svg></div>
+              <div class="grow"><div class="t">+30 минут игр</div><div class="s">награда выдана · 13:10</div></div>
+              <span class="amt out">−300<span class="o" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--text-3);margin-left:3px;vertical-align:1px;"></span></span></div>
+          </div>
+          <div class="group-h">Вчера</div>
+          <div class="list">
+            <div class="act"><div class="dotmark"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+              <div class="grow"><div class="t">Домашнее задание</div><div class="s">задача принята · 19:40</div></div>
+              <span class="amt in">+800</span></div>
+            <div class="act"><div class="dotmark"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+              <div class="grow"><div class="t">Полить цветы</div><div class="s">задача принята · 18:05</div></div>
+              <span class="amt in">+300</span></div>
+          </div>
+
+          <div class="btn-row" style="margin-top:22px;">
+            <button class="btn btn-primary btn-sm">Выплатить</button>
+            <button class="btn btn-soft btn-sm">Задания</button>
+            <button class="btn btn-soft btn-sm">Лимиты</button>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Ребёнок · прогресс<small>экран наблюдения: статистика недели, график активности, лента, «Спросить Помощника».</small></div>
+    </div>
+
+    <!-- ============================= 3 · ПОМОЩНИК (AI chat — the hero) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar" style="padding-bottom:12px;">
+          <div class="flex gap12">
+            <div class="avatar violet round"><svg class="ico-sm" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-spark"/></svg></div>
+            <div><div style="font-weight:700;font-size:16px;">Помощник</div><div class="muted" style="font-size:12px;">подскажет про детей</div></div>
+          </div>
+          <button class="kidsel"><div class="avatar teal">А</div><span class="nm">Алишер</span><span class="cv"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></button>
+        </div>
+
+        <div class="screen-body" style="padding-bottom:220px;">
+          <div class="chat">
+            <div class="msg me">Как успехи за неделю?</div>
+
+            <div class="acard">
+              <div class="hd">Итоги недели · Алишер</div>
+              <div class="metarow">
+                <span class="pill">8 задач</span>
+                <span class="pill">серия 7 дней</span>
+                <span class="pill pill-success">настроение ↑</span>
+                <span class="pill pill-gold">слабее: уроки</span>
+              </div>
+              <div class="moodline">Хорошая неделя. <b>Настроение поднялось</b> — Алишер был активнее в выходные.</div>
+              <ul class="wins">
+                <li><span class="ck"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Сам убрал комнату два раза без напоминаний</li>
+                <li><span class="ck"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Закрыл серию из 7 дней подряд</li>
+                <li><span class="ck"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>Накопил на половину наушников</li>
+              </ul>
+              <div class="sugg">
+                <div class="lab">Что улучшить</div>
+                <div class="body">Уроки идут тяжелее остального. Поставьте одну небольшую учебную задачу на будни — короткую и с понятной наградой.</div>
+              </div>
+            </div>
+
+            <div class="msg me">А настроение?</div>
+            <div class="msg bot">За неделю настроение <b>улучшилось</b>. Спад был в среду (мало задач), к субботе — лучше всего. Резких перепадов нет.</div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:0;right:0;bottom:148px;z-index:46;padding:18px 18px 10px;background:linear-gradient(180deg, transparent, var(--bg-grad-2) 42%);">
+          <div class="quick">
+            <span class="chip">Как успехи за неделю?</span><span class="chip">Настроение</span><span class="chip">Что улучшить?</span><span class="chip">Сильные стороны</span>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="ph">Спросите про Алишера…</div>
+          <div class="send"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-send"/></svg></div>
+        </div>
+
+        <div class="tabbar">
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Дети</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><span>Задания</span></div>
+          <div class="tab active"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Помощник</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-more"/></svg><span>Ещё</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Помощник · чат<small>центр приложения. Ответы — карточками в ленте: дайджест, настроение, сильные стороны, один совет.</small></div>
+    </div>
+
+    <!-- ============================= 4 · ПОМОЩНИК · weekly digest (proactive) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Итоги недели</div></div>
+        </div>
+
+        <div class="screen-body">
+          <div class="flex gap12" style="padding:4px 2px 14px;">
+            <div class="avatar violet round" style="width:38px;height:38px;"><svg class="ico-sm" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><use href="#i-spark"/></svg></div>
+            <div class="muted" style="font-size:13px;font-weight:600;">Помощник · 22–28 июня</div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;">Хорошая неделя у Алишера</h2>
+            <p class="muted" style="font-size:14px;line-height:1.5;margin-top:10px;">Он стал активнее и почти не пропускал задачи. Настроение к выходным заметно лучше.</p>
+
+            <div class="flex gap8" style="margin-top:18px;flex-wrap:wrap;">
+              <div class="mchip"><div class="n">8</div><div class="l">задач</div></div>
+              <div class="mchip"><div class="n">7</div><div class="l">дней подряд</div></div>
+              <div class="mchip"><div class="n gold">+480</div><div class="l">коинов</div></div>
+            </div>
+
+            <div class="moodline" style="font-size:13.5px;color:var(--text-2);margin-top:18px;line-height:1.5;">
+              Настроение: <b style="color:var(--text);">хорошее, растёт</b> — спад был только в среду.
+            </div>
+
+            <div class="hr" style="margin:18px 0;"></div>
+            <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);">Что получилось</div>
+            <ul style="list-style:none;padding:0;margin:10px 0 0;">
+              <li style="display:flex;gap:9px;padding:5px 0;font-size:13.5px;line-height:1.4;"><span style="color:var(--teal);flex:0 0 auto;margin-top:1px;"><svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;stroke-width:2.4"><use href="#i-check"/></svg></span>Серия из 7 дней без пропусков</li>
+              <li style="display:flex;gap:9px;padding:5px 0;font-size:13.5px;line-height:1.4;"><span style="color:var(--teal);flex:0 0 auto;margin-top:1px;"><svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;stroke-width:2.4"><use href="#i-check"/></svg></span>Сам убрал комнату дважды</li>
+              <li style="display:flex;gap:9px;padding:5px 0;font-size:13.5px;line-height:1.4;"><span style="color:var(--teal);flex:0 0 auto;margin-top:1px;"><svg class="ico" viewBox="0 0 24 24" style="width:15px;height:15px;stroke-width:2.4"><use href="#i-check"/></svg></span>Накопил половину на наушники</li>
+            </ul>
+          </div>
+
+          <div class="section-h"><h3>Совет на следующую неделю</h3></div>
+          <div class="card">
+            <div class="row-between">
+              <div class="grow" style="min-width:0;padding-right:14px;">
+                <div style="font-weight:700;font-size:15px;letter-spacing:-.01em;">Чтение 20 минут</div>
+                <div class="muted" style="font-size:12.5px;margin-top:4px;line-height:1.4;">Уроки даются тяжелее — короткая учебная задача на будни поможет.</div>
+              </div>
+              <button class="btn btn-primary btn-sm" style="width:auto;padding:0 18px;">Добавить</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Помощник · дайджест<small>авто-сводка недели: заголовок, метрики, настроение, что получилось, один готовый квест.</small></div>
+    </div>
+
+    <!-- ============================= 5 · PAYDAY / APPROVALS ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Выплата</div></div>
+          <a href="#" style="font-size:13px;font-weight:700;color:var(--text-2);text-decoration:none;">Убрать галочки</a>
+        </div>
+
+        <div class="screen-body" style="padding-bottom:150px;">
+          <div class="flex gap12" style="padding:4px 2px 6px;">
+            <div class="avatar teal">А</div>
+            <div><div style="font-weight:700;font-size:16px;">Алишер</div><div class="muted" style="font-size:12.5px;">3 задачи на проверке</div></div>
+          </div>
+
+          <div class="section-h"><h3>На проверке<span>· 3</span></h3></div>
+          <div class="list">
+            <div class="appr">
+              <div class="cbox on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+              <div class="thumb"><svg class="ico" viewBox="0 0 24 24"><use href="#i-cam"/></svg></div>
+              <div class="grow"><div class="t">Убрать комнату</div><div class="s">фото · сегодня 14:30</div></div>
+              <span class="rw">+50 <span class="o"></span></span>
+            </div>
+            <div class="appr">
+              <div class="cbox on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+              <div class="thumb"><svg class="ico" viewBox="0 0 24 24"><use href="#i-cam"/></svg></div>
+              <div class="grow"><div class="t">Домашнее задание</div><div class="s">фото · сегодня 13:05</div></div>
+              <span class="rw">+80 <span class="o"></span></span>
+            </div>
+            <div class="appr">
+              <div class="cbox on"><svg class="ico" viewBox="0 0 24 24"><use href="#i-check"/></svg></div>
+              <div class="thumb"><svg class="ico" viewBox="0 0 24 24"><use href="#i-cam"/></svg></div>
+              <div class="grow"><div class="t">Полить цветы</div><div class="s">фото · сегодня 12:40</div></div>
+              <span class="rw">+50 <span class="o"></span></span>
+            </div>
+          </div>
+
+          <!-- summary: real money (сум) primary, coins secondary -->
+          <div class="card card-2 card-pad-sm" style="margin-top:20px;">
+            <div class="muted" style="font-size:12px;font-weight:700;">Выбрано 3 задачи · к начислению</div>
+            <div class="row-between" style="margin-top:6px;align-items:baseline;">
+              <div class="num" style="font-weight:600;font-size:24px;">1 800 <span class="muted" style="font-size:13px;font-weight:500;">сум</span></div>
+              <span class="coin" style="font-weight:600;font-size:16px;">180 <span class="o"></span><span style="color:var(--gold);font-weight:600;margin-left:2px;">коинов</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:18px;right:18px;bottom:30px;z-index:46;">
+          <button class="btn btn-primary btn-lg"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg> Подтвердить выплату</button>
+          <div class="paynote">Алишеру начислится <span class="num">1 800</span> сум и <span class="num">180</span> коинов</div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Выплата<small>массовое одобрение: фото-доказательства, всё выбрано заранее. Кнопка подтверждает реальную выплату (сум — главное, коины рядом). «Убрать галочки» снимает выбор.</small></div>
+    </div>
+
+    <!-- ============================= 6 · ЗАДАНИЯ manager ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar"><div class="title">Задания</div>
+          <button class="iconbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-gear"/></svg></button>
+        </div>
+
+        <div class="screen-body">
+          <div class="segmented">
+            <button class="active">Алишер</button>
+            <button>Малика</button>
+          </div>
+
+          <div class="section-h"><h3>Задания<span>· 4</span></h3></div>
+          <div class="list">
+            <div class="tman">
+              <div class="grow"><div class="t">Убрать комнату</div><div class="s">Дом · ежедневно · <span class="coin" style="color:var(--gold);font-weight:600;">+50<span class="o"></span></span> · 500 сум</div></div>
+              <div class="toggle on"><i></i></div>
+            </div>
+            <div class="tman">
+              <div class="grow"><div class="t">Домашнее задание</div><div class="s">Учёба · по будням · <span class="coin" style="color:var(--gold);font-weight:600;">+80<span class="o"></span></span> · 800 сум</div></div>
+              <div class="toggle on"><i></i></div>
+            </div>
+            <div class="tman">
+              <div class="grow"><div class="t">Помыть посуду</div><div class="s">Дом · еженедельно · <span class="coin" style="color:var(--gold);font-weight:600;">+50<span class="o"></span></span> · 500 сум</div></div>
+              <div class="toggle on"><i></i></div>
+            </div>
+            <div class="tman off">
+              <div class="grow"><div class="t">Зарядка утром</div><div class="s">Спорт · ежедневно · выключено</div></div>
+              <div class="toggle"><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="fab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+
+        <div class="tabbar">
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Дети</span></div>
+          <div class="tab active"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><span>Задания</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Помощник</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-more"/></svg><span>Ещё</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Задания<small>список задач по ребёнку с переключателем вкл/выкл. «+» открывает лист ниже.</small></div>
+    </div>
+
+    <!-- ============================= 6b · ADD/EDIT QUEST (bottom sheet) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="screen-body" style="filter:brightness(.97);">
+          <div class="topbar" style="padding-left:0;padding-right:0;"><div class="title">Задания</div></div>
+          <div class="segmented"><button class="active">Алишер</button><button>Малика</button></div>
+          <div class="section-h"><h3>Задания<span>· 4</span></h3></div>
+          <div class="list"><div class="tman"><div class="grow"><div class="t">Убрать комнату</div><div class="s">Дом · ежедневно</div></div><div class="toggle on"><i></i></div></div></div>
+        </div>
+
+        <div class="scrim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="row-between" style="margin-bottom:6px;">
+            <h2 style="font-size:20px;font-weight:800;letter-spacing:-.02em;">Новая задача</h2>
+            <button class="iconbtn" style="width:36px;height:36px;"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+          </div>
+
+          <div class="fld-l">Название</div>
+          <div class="input">Прочитать главу</div>
+
+          <div class="fld-l">Категория</div>
+          <div class="quick">
+            <span class="chip active">Учёба</span><span class="chip">Дом</span><span class="chip">Спорт</span><span class="chip">Своё</span>
+          </div>
+
+          <div class="fld-l">Сложность</div>
+          <div class="segmented"><button>Лёгкая</button><button class="active">Средняя</button><button>Большая</button></div>
+
+          <div class="flex gap12" style="margin-top:6px;align-items:flex-start;">
+            <div class="grow"><div class="fld-l">Коины</div><div class="input"><span class="coin" style="color:var(--gold);font-weight:600;">+60 <span class="o"></span></span></div></div>
+            <div class="grow"><div class="fld-l">Деньги</div><div class="input"><span class="num" style="color:var(--teal);font-weight:600;">600</span> <span class="muted" style="font-size:13px;margin-left:5px;">сум</span></div></div>
+          </div>
+
+          <div class="fld-l">Когда</div>
+          <div class="segmented"><button>Раз</button><button>Ежедневно</button><button class="active">Еженедельно</button></div>
+
+          <button class="btn btn-primary btn-lg" style="margin-top:20px;">Сохранить задачу</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Добавить задачу<small>лист: название, категория-чипы, сложность, награда (коины/деньги), расписание. Одна кнопка.</small></div>
+    </div>
+
+    <!-- ============================= 7 · ЕЩЁ (settings) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar"><div class="title">Ещё</div></div>
+
+        <div class="screen-body">
+          <div class="card row-between" style="margin-bottom:8px;">
+            <div class="flex gap12"><div class="avatar">Д</div>
+              <div><div style="font-weight:700;font-size:16px;">Мама · Дилноза</div><div class="muted" style="font-size:12.5px;">2 ребёнка · OYNA Premium</div></div></div>
+            <svg class="ico-sm" viewBox="0 0 24 24" style="color:var(--text-3)"><use href="#i-chev"/></svg>
+          </div>
+
+          <!-- de-zoo: plain hairline rows, text label + right chevron, NO leading icon circles -->
+          <div class="group-h">Деньги</div>
+          <div class="card" style="padding:2px 18px;">
+            <div class="nav"><div class="grow"><div class="ttl">Кошелёк семьи</div><div class="sub">баланс и история выплат</div></div><span class="cv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
+            <div class="nav"><div class="grow"><div class="ttl">Автокарманные</div><div class="sub">каждую пятницу, 50 000 сум</div></div><span class="cv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
+            <div class="nav"><div class="grow"><div class="ttl">Лимиты и контроль</div><div class="sub">траты, карта, награды</div></div><span class="cv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
+          </div>
+
+          <div class="group-h">Приложение</div>
+          <div class="card" style="padding:2px 18px;">
+            <div class="nav"><div class="grow"><div class="ttl">Язык</div></div><span class="val">Русский</span></div>
+            <div class="nav"><div class="grow"><div class="ttl">PIN и безопасность</div></div><span class="cv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
+            <div class="nav"><div class="grow"><div class="ttl">Подписка</div><div class="sub">OYNA Premium · активна</div></div><span class="cv"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chev"/></svg></span></div>
+          </div>
+
+          <button class="btn btn-ghost" style="margin-top:22px;color:var(--danger);border-color:color-mix(in srgb,var(--danger) 30%,transparent);">
+            <svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-out"/></svg> Выйти
+          </button>
+        </div>
+
+        <div class="tabbar">
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Дети</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-tasks"/></svg><span>Задания</span></div>
+          <div class="tab"><svg class="ico" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Помощник</span></div>
+          <div class="tab active"><svg class="ico" viewBox="0 0 24 24"><use href="#i-more"/></svg><span>Ещё</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Ещё<small>спокойный список-волосок: текст + шеврон, без иконок-кружков. Деньги, лимиты, язык, PIN, подписка, выход.</small></div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

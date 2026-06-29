@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OYNA · Деньги, контроль и банкинг для родителя</title>
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  .page-head { text-align:center; padding:52px 0 6px; }
+  .page-head .mark { font-family:var(--font-display); color:#07A88E; letter-spacing:.18em; font-weight:600; font-size:13px; text-transform:uppercase; }
+  .page-head h1 { font-family:var(--font-display); font-size:42px; font-weight:600; letter-spacing:-.02em; margin-top:12px; color:#EAF0F4; }
+  .page-head p { color:#828A98; margin-top:12px; font-size:15.5px; line-height:1.55; }
+  .page-head a { color:#07A88E; text-decoration:none; font-weight:700; }
+  .phone-grid { padding: 40px 0 90px; }
+
+  /* day header in history (matches parent.html .dayhead) */
+  .dayhead { font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-3); margin:24px 2px 6px; }
+
+  /* amount-as-input (keypad screen): the big number IS the field */
+  .amount-field { text-align:center; padding:14px 0 6px; }
+  .amount-field .label { font-size:12.5px; font-weight:700; color:var(--text-2); letter-spacing:.06em; text-transform:uppercase; }
+  .amount-field .val { font-family:var(--font-display); font-weight:600; letter-spacing:-.03em; font-size:52px; line-height:1.05; margin-top:8px; }
+  .amount-field .val .cur { font-size:22px; font-weight:500; color:var(--text-2); letter-spacing:0; margin-left:4px; }
+  .amount-field .val .caret { display:inline-block; width:2px; height:44px; vertical-align:-6px; background:var(--teal); margin-left:2px; border-radius:2px; }
+
+  /* quick amount chips */
+  .amt-chips { display:flex; gap:8px; }
+  .amt-chips .chip { flex:1; justify-content:center; height:44px; font-family:var(--font-num); }
+
+  /* pay-method / pick-row */
+  .method { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:var(--r-md);
+    background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm); }
+  .method.sel { border-color:var(--teal); }
+  .method .mono-circle { box-shadow:none; }
+  .radio { width:22px; height:22px; border-radius:50%; border:2px solid var(--line-strong); flex:0 0 auto; display:grid; place-items:center; }
+  .radio.on { border-color:var(--teal); }
+  .radio.on::after { content:''; width:11px; height:11px; border-radius:50%; background:var(--teal); }
+
+  /* toggle (parent.html style) */
+  .toggle { width:50px; height:30px; border-radius:999px; flex:0 0 auto; position:relative; background:var(--surface-3); }
+  .toggle::after { content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:var(--shadow-sm); transition:left .15s; }
+  .toggle.on { background:var(--teal); }
+  .toggle.on::after { left:23px; }
+
+  /* day-of-week selector */
+  .days { display:flex; gap:6px; }
+  .day { flex:1; height:42px; border-radius:var(--r-sm); background:var(--surface-2); color:var(--text-2);
+    display:grid; place-items:center; font-size:13px; font-weight:700; }
+  .day.active { background:var(--teal); color:#04201C; }
+
+  /* approval card (the safety moment) */
+  .reqbig { font-family:var(--font-num); font-weight:600; font-size:34px; letter-spacing:-.02em; }
+
+  /* segmented pick of a child (avatar + name) */
+  .pickkid { display:flex; gap:10px; }
+  .pickkid button { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px 8px;
+    border-radius:var(--r-md); background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow-sm);
+    font-weight:700; font-size:14px; color:var(--text); }
+  .pickkid button.sel { border-color:var(--teal); }
+  .pickkid .nmsub { font-size:11.5px; font-weight:600; color:var(--text-2); }
+
+  /* plain-language explainer line */
+  .plainline { display:flex; gap:12px; align-items:flex-start; padding:16px; border-radius:var(--r-md);
+    background:var(--surface-2); }
+  .plainline p { font-size:13.5px; line-height:1.5; color:var(--text); }
+  .plainline p b { font-weight:700; }
+</style>
+</head>
+<body class="gallery">
+
+<!-- ============================= ICON DEFS — monochrome, tiny budget ============================= -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- chrome (shared with parent.html) -->
+  <g id="i-chev"><path d="M9 6l6 6-6 6"/></g>
+  <g id="i-back"><path d="M15 6l-6 6 6 6"/></g>
+  <g id="i-check"><path d="M5 12l4 4 9-10"/></g>
+  <g id="i-x"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <!-- money / control (the few this page needs) -->
+  <g id="i-card"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M6.5 14.5h4"/></g>
+  <g id="i-apple"><path d="M15.6 12.3c0-2 1.6-2.9 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.4 2.1 2.4 2 1-.1 1.3-.6 2.5-.6s1.5.6 2.5.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3-.1 0-2-.8-2-3.1z" style="fill:currentColor;stroke:none"/><path d="M13.6 6.2c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.2 1.2-.5.6-.9 1.5-.8 2.3.9.1 1.8-.4 2.2-1.1z" style="fill:currentColor;stroke:none"/></g>
+  <g id="i-repeat"><path d="M4 9a5 5 0 015-5h8M14 1.5L17.5 4 14 6.5"/><path d="M20 15a5 5 0 01-5 5H7M10 22.5L6.5 20 10 17.5"/></g>
+  <g id="i-arrow"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g>
+  <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+</defs></svg>
+
+<div class="wrap">
+  <div class="page-head">
+    <div class="mark">◆ OYNA · PARENT · ДЕНЬГИ</div>
+    <h1>Деньги, контроль и банкинг</h1>
+    <p>Вложенные экраны из вкладки «Ещё» — открываются с кнопкой «назад», без своей таб-панели: кошелёк семьи,<br/>пополнение, карманные сами, лимиты и контроль, выплата, и спокойный момент-разрешение. Тёмно и серьёзно, по-банковски. · <a href="parent.html">← родитель</a> · <a href="index.html">обложка</a></p>
+  </div>
+
+  <div class="phone-grid">
+
+    <!-- ============================= 1 · КОШЕЛЁК СЕМЬИ ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title">Кошелёк</div></div>
+        </div>
+
+        <div class="screen-body">
+          <!-- balance hero (the one big number) -->
+          <div class="balance-block">
+            <div class="label">Кошелёк семьи</div>
+            <div class="amount num">1 250 000 <small>сум</small></div>
+            <div class="delta">Отсюда уходят выплаты и карманные детям</div>
+          </div>
+
+          <button class="btn btn-primary" style="margin-top:22px;"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-plus"/></svg> Пополнить</button>
+          <button class="btn btn-soft" style="margin-top:12px;"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-repeat"/></svg> Настроить автопополнение</button>
+
+          <div class="section-h"><h3>Движения</h3><a href="#">Всё</a></div>
+
+          <!-- DE-ZOO: every row leads with the SAME neutral mono-circle (identical glyph, no tint);
+               in/out is shown ONLY by the signed amount color (teal = приход, нейтральный = расход). -->
+          <div class="dayhead">Сегодня</div>
+          <div class="list">
+            <div class="li"><div class="mono-circle"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-card"/></svg></div>
+              <div class="grow"><div class="ttl">Пополнение · карта •••• 4821</div><div class="sub">9:02</div></div>
+              <div class="amt amt-pos">+200 000</div></div>
+            <div class="li"><div class="mono-circle" style="font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--text);">А</div>
+              <div class="grow"><div class="ttl">Выплата · Алишер</div><div class="sub">3 задачи одобрены</div></div>
+              <div class="amt amt-neg">−1 800</div></div>
+          </div>
+
+          <div class="dayhead">Вчера</div>
+          <div class="list">
+            <div class="li"><div class="mono-circle" style="font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--text);">М</div>
+              <div class="grow"><div class="ttl">Карманные · Малика</div><div class="sub">автопополнение · пятница</div></div>
+              <div class="amt amt-neg">−20 000</div></div>
+            <div class="li"><div class="mono-circle" style="font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--text);">А</div>
+              <div class="grow"><div class="ttl">Выплата · Алишер</div><div class="sub">кино с классом</div></div>
+              <div class="amt amt-neg">−30 000</div></div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Кошелёк семьи<small>вложенный экран из «Ещё»: один крупный баланс → пополнить / автопополнение → лента движений по дням. Один контейнер в строке, знак суммы = приход / расход.</small></div>
+    </div>
+
+    <!-- ============================= 2 · ПОПОЛНЕНИЕ ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Пополнить</div></div>
+        </div>
+
+        <div class="screen-body" style="display:flex;flex-direction:column;padding-bottom:130px;">
+          <!-- amount-as-input -->
+          <div class="amount-field">
+            <div class="label">Сумма пополнения</div>
+            <div class="val num">100 000<span class="caret"></span><span class="cur">сум</span></div>
+          </div>
+
+          <div class="amt-chips" style="margin-top:18px;">
+            <span class="chip">50 000</span>
+            <span class="chip active">100 000</span>
+            <span class="chip">200 000</span>
+          </div>
+
+          <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:26px 2px 10px;">Откуда списать</div>
+          <div class="stack-sm">
+            <div class="method sel">
+              <div class="mono-circle"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-card"/></svg></div>
+              <div class="grow"><div style="font-weight:600;font-size:15px;">Карта •••• 4821</div><div class="muted" style="font-size:12.5px;">Humo · до 09/27</div></div>
+              <span class="radio on"></span>
+            </div>
+            <div class="method">
+              <div class="mono-circle"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-apple"/></svg></div>
+              <div class="grow"><div style="font-weight:600;font-size:15px;">Apple Pay</div><div class="muted" style="font-size:12.5px;">быстрое подтверждение</div></div>
+              <span class="radio"></span>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <!-- numeric keypad -->
+          <div class="keypad" style="margin-top:18px;">
+            <button>1</button><button>2</button><button>3</button>
+            <button>4</button><button>5</button><button>6</button>
+            <button>7</button><button>8</button><button>9</button>
+            <button>000</button><button>0</button>
+            <button><svg class="ico" viewBox="0 0 24 24" style="margin:0 auto;width:24px;height:24px"><use href="#i-back"/></svg></button>
+          </div>
+        </div>
+
+        <div style="position:absolute;left:18px;right:18px;bottom:30px;z-index:46;">
+          <button class="btn btn-primary btn-lg">Пополнить на 100 000 сум</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Пополнение<small>крупная сумма-поле + быстрые чипы или клавиатура → способ оплаты → одно подтверждение с суммой.</small></div>
+    </div>
+
+    <!-- ============================= 3 · АВТОКАРМАННЫЕ ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Карманные сами</div></div>
+        </div>
+
+        <div class="screen-body" style="padding-bottom:130px;">
+          <!-- on/off hero toggle -->
+          <div class="card row-between">
+            <div class="grow"><div style="font-weight:700;font-size:16px;">Автопополнение</div><div class="muted" style="font-size:13px;margin-top:3px;">карманные приходят детям сами</div></div>
+            <div class="toggle on"></div>
+          </div>
+
+          <div class="section-h"><h3>Алишер</h3></div>
+          <div class="card" style="padding:6px 22px;">
+            <div class="kv"><span class="k">Сумма в неделю</span><span class="num v" style="color:var(--teal)">20 000 <span class="muted" style="font-size:13px;">сум</span></span></div>
+            <div class="kv"><span class="k">День</span><span class="v">Пятница</span></div>
+          </div>
+
+          <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:20px 2px 10px;">День недели</div>
+          <div class="days">
+            <span class="day">Пн</span><span class="day">Вт</span><span class="day">Ср</span>
+            <span class="day">Чт</span><span class="day active">Пт</span><span class="day">Сб</span><span class="day">Вс</span>
+          </div>
+
+          <div class="section-h"><h3>Малика</h3></div>
+          <div class="card" style="padding:6px 22px;">
+            <div class="kv"><span class="k">Сумма в неделю</span><span class="num v" style="color:var(--teal)">12 000 <span class="muted" style="font-size:13px;">сум</span></span></div>
+            <div class="kv"><span class="k">День</span><span class="v">Пятница</span></div>
+          </div>
+
+          <div class="plainline" style="margin-top:22px;">
+            <div class="mono-circle"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-repeat"/></svg></div>
+            <p>Карманные приходят сами <b>по пятницам</b>. Накануне пришлём напоминание — можно поставить на паузу или пополнить кошелёк.</p>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Автокарманные<small>сумма в неделю на ребёнка + день + один тумблер. Человеческая строка объясняет, как это работает.</small></div>
+    </div>
+
+    <!-- ============================= 4 · ЛИМИТЫ И КОНТРОЛЬ ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="flex gap12"><div class="avatar teal sm">А</div><div class="title" style="font-size:19px;">Лимиты · Алишер</div></div></div>
+        </div>
+
+        <div class="screen-body" style="padding-bottom:130px;">
+          <!-- weekly spend limit -->
+          <div class="card" style="padding:6px 22px;">
+            <div class="kv"><span class="k">Лимит трат в неделю</span><span class="num v">50 000 <span class="muted" style="font-size:13px;">сум</span></span></div>
+            <div class="kv"><span class="k">Потрачено · эта неделя</span><span class="num v muted">28 000</span></div>
+          </div>
+          <div class="bar" style="margin:14px 2px 4px;"><i style="width:56%"></i></div>
+          <div class="muted" style="font-size:12.5px;font-weight:600;margin:0 2px;">Осталось 22 000 сум до конца недели</div>
+
+          <!-- freeze card -->
+          <div class="card row-between" style="margin-top:20px;">
+            <div class="grow"><div style="font-weight:700;font-size:15.5px;">Заморозить карту</div><div class="muted" style="font-size:12.5px;margin-top:3px;">карта временно не платит</div></div>
+            <div class="toggle"></div>
+          </div>
+
+          <!-- blocked categories -->
+          <div class="section-h"><h3>Заблокировано</h3></div>
+          <div class="card" style="padding:2px 22px;">
+            <div class="li"><div class="grow"><div class="ttl">Игры и приложения</div><div class="sub">покупки внутри игр</div></div><div class="toggle on"></div></div>
+            <div class="li"><div class="grow"><div class="ttl">Незнакомые места</div><div class="sub">оплата вне списка маминых</div></div><div class="toggle on"></div></div>
+          </div>
+
+          <!-- big purchase approval -->
+          <div class="card row-between" style="margin-top:18px;">
+            <div class="grow"><div style="font-weight:700;font-size:15.5px;">Крупные покупки спрашивают</div><div class="muted" style="font-size:12.5px;margin-top:3px;">всё дороже 30 000 сум — с разрешения</div></div>
+            <div class="toggle on"></div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Лимиты и контроль<small>лимит недели + заморозка + блокировки + «крупное спрашивает». Тумблеры, один контейнер в строке.</small></div>
+    </div>
+
+    <!-- ============================= 5 · ВЫПЛАТА РЕБЁНКУ ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Выплата ребёнку</div></div>
+        </div>
+
+        <div class="screen-body" style="display:flex;flex-direction:column;padding-bottom:130px;">
+          <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:6px 2px 10px;">Кому</div>
+          <div class="pickkid">
+            <button class="sel"><div class="avatar teal">А</div>Алишер<span class="nmsub">142 500 сум</span></button>
+            <button><div class="avatar">М</div>Малика<span class="nmsub">38 000 сум</span></button>
+          </div>
+
+          <!-- amount-as-input -->
+          <div class="amount-field" style="margin-top:14px;">
+            <div class="label">Сумма перевода</div>
+            <div class="val num">15 000<span class="caret"></span><span class="cur">сум</span></div>
+          </div>
+
+          <div class="amt-chips" style="margin-top:16px;">
+            <span class="chip">5 000</span>
+            <span class="chip active">15 000</span>
+            <span class="chip">30 000</span>
+          </div>
+
+          <div class="plainline" style="margin-top:22px;">
+            <div class="mono-circle"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+            <p>Деньги уйдут <b>из кошелька семьи</b> на баланс Алишера сразу. Останется в кошельке — 1 235 000 сум.</p>
+          </div>
+
+          <div class="spacer"></div>
+        </div>
+
+        <div style="position:absolute;left:18px;right:18px;bottom:30px;z-index:46;">
+          <button class="btn btn-primary btn-lg"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-arrow"/></svg> Отправить 15 000 сум</button>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Выплата ребёнку<small>выбрать ребёнка → сумма → «Отправить». Деньги мгновенно из кошелька семьи на баланс ребёнка.</small></div>
+    </div>
+
+    <!-- ============================= 6 · ЗАПРОС НА ПОКУПКУ (safety moment) ============================= -->
+    <div class="phone-cell">
+      <div class="phone mode-parent"><div class="phone-screen">
+        <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="ico-sm" viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="M2 13h3v6H2zM7 9h3v10H7zM12 5h3v14h-3zM17 11h3v8h-3z"/></svg></span></div>
+
+        <div class="topbar">
+          <div class="flex gap12"><button class="backbtn"><svg class="ico" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+            <div class="title" style="font-size:19px;">Запрос на покупку</div></div>
+        </div>
+
+        <div class="screen-body" style="display:flex;flex-direction:column;padding-bottom:130px;">
+          <!-- who is asking -->
+          <div class="flex gap12" style="padding:8px 2px 18px;">
+            <div class="avatar teal lg">А</div>
+            <div><div style="font-weight:800;font-size:18px;letter-spacing:-.02em;">Алишер хочет купить</div>
+              <div class="muted" style="font-size:13px;margin-top:3px;">сейчас · с его баланса</div></div>
+          </div>
+
+          <!-- the purchase -->
+          <div class="card">
+            <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;">Покупка</div>
+            <div style="font-weight:800;font-size:22px;letter-spacing:-.02em;margin-top:8px;">«Новая игра»</div>
+            <div class="reqbig" style="margin-top:14px;">45 000 <span class="muted" style="font-size:16px;font-weight:500;">сум</span></div>
+            <hr class="hr" style="margin:18px 0;">
+            <div class="kv" style="padding:0;border:0;"><span class="k">Баланс Алишера</span><span class="num v">142 500 сум</span></div>
+            <div class="kv" style="padding-bottom:0;"><span class="k">Останется после покупки</span><span class="num v">97 500 сум</span></div>
+          </div>
+
+          <div class="plainline" style="margin-top:18px;">
+            <div class="mono-circle"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-card"/></svg></div>
+            <p>Сумма больше лимита <b>30 000 сум</b> — поэтому спрашиваем у вас. Деньги спишутся только после «Разрешить».</p>
+          </div>
+
+          <div class="spacer"></div>
+        </div>
+
+        <div style="position:absolute;left:18px;right:18px;bottom:30px;z-index:46;">
+          <div class="btn-row">
+            <button class="btn btn-soft"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-x"/></svg> Отклонить</button>
+            <button class="btn btn-primary"><svg class="ico-sm" viewBox="0 0 24 24"><use href="#i-check"/></svg> Разрешить</button>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div></div>
+      <div class="frame-label">Запрос на покупку<small>момент безопасности: кто, что, сколько, что останется → Разрешить / Отклонить. Списание только после согласия.</small></div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
