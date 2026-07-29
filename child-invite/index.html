@@ -44,6 +44,7 @@
   document.documentElement.lang=copy[lang]?lang:"ru";
   const token=new URLSearchParams(location.hash.slice(1)).get("t")||"";
   const valid=/^[A-Za-z0-9_-]{43}$/.test(token);
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
   const button=document.getElementById("continue");const store=document.getElementById("store");
   if(!valid){button.hidden=true;store.hidden=true;document.getElementById("description").hidden=true;document.getElementById("error").style.display="block";return}
   const ua=navigator.userAgent||"";const android=/Android/i.test(ua);
@@ -68,6 +69,12 @@
     if(android||fromTap)timer=setTimeout(()=>{if(!document.hidden)location.href=destination},1600);
   }
   button.addEventListener("click",()=>launch(true));
+  store.addEventListener("click",async(event)=>{
+    if(!ios)return;
+    event.preventDefault();
+    if(ios)await copyLink();
+    location.href=destination;
+  });
   // Chrome deliberately refuses to launch an external Android app when an
   // intent URI is initiated by a JavaScript timer without a user gesture. Do
   // not auto-redirect: the explicit button tap opens the installed app, while
