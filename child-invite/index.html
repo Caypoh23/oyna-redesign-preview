@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>OYNA</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071d24;--card:#0d2d34;--teal:#27d7bd;--ink:#f5fffd;--sub:#a9c8c5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+      background:radial-gradient(circle at 50% 10%,#13505a 0,var(--bg) 52%);font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+    main{width:min(440px,100%);padding:30px 24px;border:1px solid #28616a;border-radius:28px;background:var(--card);
+      box-shadow:0 24px 70px #0008;text-align:center}
+    .mark{width:74px;height:74px;margin:auto;display:grid;place-items:center;border-radius:22px;background:#153f45;font-size:38px}
+    h1{font-size:25px;margin:20px 0 10px}p{margin:0 0 22px;color:var(--sub);line-height:1.5}
+    button,a.store{width:100%;min-height:54px;border:0;border-radius:16px;padding:14px 18px;font-weight:800;font-size:16px}
+    button{background:var(--teal);color:#04231f;cursor:pointer}button:disabled{opacity:.5}
+    .store{display:block;margin-top:12px;background:#173b42;color:var(--ink);text-decoration:none}
+    small{display:block;margin-top:18px;color:#789c99;line-height:1.4}
+    #error{display:none;color:#ffb4a8}
+  </style>
+</head>
+<body>
+<main>
+  <div class="mark">🦊</div>
+  <h1 id="title">Вход в профиль ребёнка</h1>
+  <p id="description">Откроем OYNA. Если приложения ещё нет, поможем установить его и продолжить вход.</p>
+  <p id="error">Ссылка недействительна. Попросите родителя создать новую.</p>
+  <button id="continue">Открыть OYNA</button>
+  <a id="store" class="store" href="#" hidden>Открыть магазин приложений</a>
+  <small id="hint">Ссылка одноразовая и действует 7 дней.</small>
+</main>
+<script>
+(() => {
+  const copy = {
+    ru:["Вход в профиль ребёнка","Откроем OYNA. Если приложения ещё нет, поможем установить его и продолжить вход.","Открыть OYNA","Открыть магазин приложений","Ссылка одноразовая и действует 7 дней.","Ссылка недействительна. Попросите родителя создать новую."],
+    en:["Child profile sign-in","We’ll open OYNA. If it isn’t installed, we’ll help install it and continue sign-in.","Open OYNA","Open app store","This one-time link is valid for 7 days.","This link is invalid. Ask your parent to create a new one."],
+    uz:["Bola profiliga kirish","OYNA ilovasini ochamiz. Ilova o‘rnatilmagan bo‘lsa, uni o‘rnatib kirishni davom ettiramiz.","OYNA’ni ochish","Ilovalar do‘konini ochish","Bir martalik havola 7 kun amal qiladi.","Havola yaroqsiz. Ota-onangizdan yangisini yarating deb so‘rang."],
+    kk:["Бала профиліне кіру","OYNA қолданбасын ашамыз. Орнатылмаған болса, орнатып, кіруді жалғастырамыз.","OYNA-ны ашу","Қолданбалар дүкенін ашу","Бір реттік сілтеме 7 күн жарамды.","Сілтеме жарамсыз. Ата-анаңыздан жаңасын жасауды сұраңыз."],
+    az:["Uşaq profilinə giriş","OYNA tətbiqini açacağıq. Quraşdırılmayıbsa, quraşdırıb girişi davam etdirəcəyik.","OYNA-nı aç","Tətbiq mağazasını aç","Birdəfəlik keçid 7 gün etibarlıdır.","Keçid etibarsızdır. Valideyninizdən yenisini yaratmasını istəyin."]
+  };
+  const lang=(navigator.language||"ru").slice(0,2);const c=copy[lang]||copy.ru;
+  ["title","description","continue","store","hint","error"].forEach((id,i)=>document.getElementById(id).textContent=c[i]);
+  document.documentElement.lang=copy[lang]?lang:"ru";
+  const token=new URLSearchParams(location.hash.slice(1)).get("t")||"";
+  const valid=/^[A-Za-z0-9_-]{43}$/.test(token);
+  const button=document.getElementById("continue");const store=document.getElementById("store");
+  if(!valid){button.hidden=true;store.hidden=true;document.getElementById("description").hidden=true;document.getElementById("error").style.display="block";return}
+  const ua=navigator.userAgent||"";const android=/Android/i.test(ua);
+  const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const deep="oyna://auth/child-invite?t="+encodeURIComponent(token);
+  const play="https://play.google.com/store/apps/details?id=com.oynaplatform.app&referrer="+encodeURIComponent("oyna_invite="+token);
+  const appStore="https://apps.apple.com/app/id6762140001";
+  const destination=android?play:appStore;
+  const androidIntent="intent://auth/child-invite?t="+encodeURIComponent(token)+
+    "#Intent;scheme=oyna;package=com.oynaplatform.app;S.browser_fallback_url="+encodeURIComponent(play)+";end";
+  store.href=destination;store.hidden=false;
+  let timer;
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&timer)clearTimeout(timer)});
+  async function copyLink(){
+    try{await navigator.clipboard.writeText(deep)}
+    catch(_){const area=document.createElement("textarea");area.value=deep;area.style.position="fixed";area.style.opacity="0";
+      document.body.appendChild(area);area.select();document.execCommand("copy");area.remove()}
+  }
+  async function launch(fromTap){
+    if(fromTap&&ios)await copyLink();
+    location.href=android?androidIntent:deep;
+    if(android||fromTap)timer=setTimeout(()=>{if(!document.hidden)location.href=destination},1600);
+  }
+  button.addEventListener("click",()=>launch(true));
+  // Chrome deliberately refuses to launch an external Android app when an
+  // intent URI is initiated by a JavaScript timer without a user gesture. Do
+  // not auto-redirect: the explicit button tap opens the installed app, while
+  // browser_fallback_url carries the same token to Play when it is absent.
+  // iOS has no first-party Install Referrer equivalent. Keep the initial page
+  // interactive: the required tap grants clipboard write permission, so the
+  // token survives the App Store installation and can be recovered on first
+  // launch. Auto-opening the custom scheme here would skip that durable handoff.
+  if(ios)document.getElementById("description").textContent=c[1];
+})();
+</script>
+</body>
+</html>
