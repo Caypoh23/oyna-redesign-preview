@@ -72,7 +72,8 @@
   store.addEventListener("click",async(event)=>{
     if(!ios)return;
     event.preventDefault();
-    await launch(true);
+    await copyLink();
+    location.href=appStore;
   });
   // Chrome deliberately refuses to launch an external Android app when an
   // intent URI is initiated by a JavaScript timer without a user gesture. Do
